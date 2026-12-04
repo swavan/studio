@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updated": "2026-12-03",
+  "note": "Which OpenVPN versions Swavan Studio can drive, and how an owner gets one. Studio never bundles OpenVPN: it finds the one already installed, and a privileged helper will only start a binary that nobody but root can change. A platform with no 'artifact' here gets guided instructions instead of a one-click install, which is the intended state until a signed artifact and its digest are published for it.",
+  "supported": {
+    "minimum": { "major": 2, "minor": 5, "patch": 0 },
+    "testedThrough": { "major": 2, "minor": 7, "patch": 65535 },
+    "floorReason": "The rendered configuration uses data-ciphers, data-ciphers-fallback and tls-crypt-v2, all of which arrived in OpenVPN 2.5."
+  },
+  "platforms": {
+    "windows": {
+      "method": "installer",
+      "summary": "OpenVPN publishes a signed MSI installer for Windows.",
+      "downloadPage": "https://openvpn.net/community-downloads/",
+      "instructions": "Download the OpenVPN community MSI and install it. The default location, C:\\Program Files\\OpenVPN\\bin\\openvpn.exe, is one only administrators can change, which is what the helper requires."
+    },
+    "linux": {
+      "method": "packageManager",
+      "summary": "Every supported distribution packages OpenVPN, signed by the distribution.",
+      "commands": [
+        { "manager": "apt", "command": "sudo apt install openvpn" },
+        { "manager": "dnf", "command": "sudo dnf install openvpn" },
+        { "manager": "pacman", "command": "sudo pacman -S openvpn" },
+        { "manager": "zypper", "command": "sudo zypper install openvpn" }
+      ],
+      "instructions": "Install OpenVPN with your distribution's package manager. It lands in /usr/sbin/openvpn, owned by root, which is what the helper requires."
+    },
+    "macos": {
+      "method": "manual",
+      "summary": "OpenVPN publishes no macOS package of the command-line binary, and Homebrew's copy cannot be started by a privileged helper.",
+      "downloadPage": "https://openvpn.net/community-downloads/",
+      "instructions": "Homebrew installs OpenVPN under /opt/homebrew, which the account you are signed in as can write to -- as can anything running as you. A helper running as root will not start a binary in that position, because doing so would let any process running as you become root without a password. Install OpenVPN somewhere only root can change, or point Studio at such a copy below.",
+      "refusalNote": "This is a refusal rather than a warning. It is the same reason the helper exists at all: the app does not get root, and nothing the account can rewrite gets to run as root."
+    }
+  }
+}
