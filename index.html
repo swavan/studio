@@ -98,6 +98,14 @@
           "@type": "Answer",
           "text": "Memory is a built-in, local-first note app and technical knowledge base. You can organize runbooks and architecture notes in a sticky canvas, linked knowledge graph, searchable list, or reader mode, and export notes to Markdown via the s2s CLI."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I unlock additional features?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Get a free license at app.swavan.io: sign in, request a license for Swavan Studio, and import the signed key with s2s license import <FILE>. Additional features — such as AI workflows and experimental capabilities — unlock after approval."
+        }
       }
     ]
   }
@@ -132,6 +140,7 @@
         <a href="#product-tour">Product Tour</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#security">CLI &amp; Security</a>
+        <a href="#license">Free License</a>
         <a href="health.html">Health Guide</a>
         <a href="docs.html">CLI Docs</a>
       </nav>
@@ -153,6 +162,7 @@
         <a href="#product-tour">Product Tour</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#security">CLI &amp; Security</a>
+        <a href="#license">Free License</a>
         <a href="health.html">Health Guide</a>
         <a href="docs.html">CLI Docs</a>
         <a href="#download">Download</a>
@@ -468,6 +478,11 @@ s2s snippet execute SNIPPET_ID --servers SSH_ID_1,SSH_ID_2</code></pre>
           </details>
 
           <details class="faq-item">
+            <summary>How do I unlock additional features?</summary>
+            <p>Get a free license at app.swavan.io: sign in, request a license for Swavan Studio, and import the signed key with <code>s2s license import &lt;FILE&gt;</code>. Additional features — such as AI workflows and experimental capabilities — unlock after approval.</p>
+          </details>
+
+          <details class="faq-item">
             <summary>Can I automate workflows from the command line?</summary>
             <p>Yes. Installing Studio also installs the <code>s2s</code> CLI with 278 commands covering profiles, SSH, VNC, RDP, databases, Docker, Kubernetes, scripts, snippets, Memory notes, secrets, storage, backups, scheduled jobs, AI workflows, and optional S3 sync.</p>
           </details>
@@ -513,6 +528,45 @@ s2s snippet execute SNIPPET_ID --servers SSH_ID_1,SSH_ID_2</code></pre>
         </div>
       </div>
     </section>
+
+    <section class="band band-alt" id="license" aria-labelledby="license-heading">
+      <div class="shell">
+        <div class="section-head">
+          <span class="section-eyebrow">Free License</span>
+          <h2 id="license-heading">Unlock additional features with a free license.</h2>
+          <p>Sign in at app.swavan.io, request a free license for Swavan Studio, and import the signed key to unlock additional features — including AI workflows and experimental capabilities.</p>
+        </div>
+
+        <ol class="license-steps">
+          <li class="license-step">
+            <span class="license-step-num" aria-hidden="true">1</span>
+            <div class="license-step-body">
+              <h3>Sign in at app.swavan.io</h3>
+              <p>Open the Swavan Studio license portal and sign in with your GitHub or Studio account.</p>
+            </div>
+          </li>
+          <li class="license-step">
+            <span class="license-step-num" aria-hidden="true">2</span>
+            <div class="license-step-body">
+              <h3>Request a free license</h3>
+              <p>Choose Swavan Studio, answer the short request form, and submit. Approval typically takes under 24 hours.</p>
+            </div>
+          </li>
+          <li class="license-step">
+            <span class="license-step-num" aria-hidden="true">3</span>
+            <div class="license-step-body">
+              <h3>Import the key and unlock</h3>
+              <p>Download or copy your signed license file, then run <code>s2s license import &lt;FILE&gt;</code> to unlock additional features.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="license-cta">
+          <a class="btn btn-primary" href="https://app.swavan.io">Get a free license →</a>
+          <span class="license-note">Free for Swavan Studio — no payment required. Additional features unlock after approval.</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="screenshot-viewer" id="screenshot-viewer" aria-labelledby="viewer-title">
@@ -540,6 +594,7 @@ s2s snippet execute SNIPPET_ID --servers SSH_ID_1,SSH_ID_2</code></pre>
             <li><a href="#product-tour">Product Tour</a></li>
             <li><a href="#capabilities">Capabilities</a></li>
             <li><a href="#download">Download</a></li>
+            <li><a href="https://app.swavan.io">Free License</a></li>
           </ul>
         </div>
         <div class="footer-col">
