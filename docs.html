@@ -1,30 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>s2s CLI Documentation — Swavan Studio</title>
-<meta name="description" content="Install and use the Swavan Studio s2s CLI. Workflow examples and a searchable command reference for profiles, SSH, Docker, Memory, secrets, and more.">
-<link rel="canonical" href="https://studio.swavan.io/docs.html">
-<link rel="icon" href="public/icon.svg" type="image/svg+xml"><script>
-let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-try { const saved = localStorage.getItem('swavan-theme'); if (saved === 'dark' || saved === 'light') theme = saved; } catch (_) {}
-document.documentElement.dataset.theme = theme;
-</script>
-<link rel="stylesheet" href="documentation.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body>
-<aside class="site-sidebar" aria-label="Site navigation">
-  <a class="sidebar-brand" href="index.html"><img src="public/icon.svg" alt=""><span>Swavan<br>Studio</span></a>
-  <nav class="sidebar-options" aria-label="Main options">
-    <a href="index.html">Overview</a><a href="index.html#product-tour">Features</a>
-    <span class="sidebar-label">Documentation</span>
-    <a href="health.html">Health guide</a>
-    <a href="docs.html" aria-current="page">s2s CLI</a>
-  </nav><a class="sidebar-download" href="index.html#download">Install &amp; download ↓</a>
-</aside>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>s2s CLI Documentation — Swavan Studio</title>
+  <meta name="description" content="Install and use the Swavan Studio s2s CLI. Workflow examples and a searchable command reference for profiles, SSH, Docker, Memory, secrets, and more.">
+  <link rel="canonical" href="https://studio.swavan.io/docs.html">
+  <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('swavan-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Swavan Studio home">
+        <img src="public/icon.svg" alt="" width="28" height="28">
+        <span>Swavan Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html" aria-current="page">CLI Docs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <span class="theme-text">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#download">Download</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html" aria-current="page">CLI Docs</a>
+        <a href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
 <div class="doc-shell">
 <div class="doc-toolbar">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Studio</a></li><li>Documentation</li><li aria-current="page">s2s CLI</li></ol></nav><button class="theme-toggle" type="button" id="theme-toggle">Switch theme</button></div>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Studio</a></li><li>Documentation</li><li aria-current="page">s2s CLI</li></ol></nav></div>
 <div class="doc-layout">
 <main class="doc-main" id="doc-content">
 <div class="doc-intro"><span class="eyebrow">Swavan Studio / Documentation</span><h1>The s2s command line.</h1><p>Manage connections, profiles, scripts, notes, and secrets from your terminal.</p>
@@ -1149,12 +1187,52 @@ Options:
   -h, --help  Print help</code></pre></details></section>
 <a class="doc-next" href="health.html"><span><small>Continue exploring</small>Build a Health dashboard</span><span aria-hidden="true">↗</span></a></main><details class="toc"><summary>On this page</summary>
 <nav aria-label="s2s CLI table of contents"><p>Getting started</p><a href="#install">Install</a><a href="#start">Profiles &amp; credentials</a><a href="#workflows">Common workflows</a><a href="#help">Using help</a><a href="#reference">Search commands</a><p>Command groups</p><a href="#completion">Shell completion</a><a href="#experimental">Experimental features</a><a href="#profile">Profiles</a><a href="#ssh">SSH</a><a href="#vnc">VNC</a><a href="#docker">Docker</a><a href="#kubernetes">Kubernetes</a><a href="#script">Scripts</a><a href="#skill">Agent skill</a><a href="#snippet">Snippets</a><a href="#memory">Memory</a><a href="#secret">Secrets</a><a href="#rdp">RDP</a><a href="#database">Databases</a><a href="#sync">S3 sync</a></nav></details></div>
-<footer class="doc-footer"><span>Swavan Studio / Documentation</span><a href="index.html">Back to the product tour ↗</a></footer></div><script>
-const toggle = document.getElementById('theme-toggle');
-function updateThemeLabel() { toggle.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme'; }
-toggle.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('swavan-theme', next); } catch (_) {} updateThemeLabel(); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => { try { if (['light', 'dark'].includes(localStorage.getItem('swavan-theme'))) return; } catch (_) {} document.documentElement.dataset.theme = event.matches ? 'dark' : 'light'; updateThemeLabel(); });
-updateThemeLabel();
+</div>
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="public/icon.svg" alt="" width="28" height="28">
+          <span>Swavan Studio</span>
+        </a>
+        <p>Cross-platform SSH connection manager, remote desktop client, database workspace, and operations toolkit.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="index.html#overview">Overview</a></li>
+          <li><a href="index.html#product-tour">Product Tour</a></li>
+          <li><a href="index.html#capabilities">Capabilities</a></li>
+          <li><a href="index.html#download">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="docs.html">s2s CLI Reference</a></li>
+          <li><a href="health.html">Health &amp; Dashboards</a></li>
+          <li><a href="https://github.com/swavan/studio/releases/latest">GitHub Releases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Legal &amp; Support</h2>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="thanks.html">Open Source Thanks</a></li>
+          <li><a href="mailto:studio@swavan.io">studio@swavan.io</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Swavan Studio. All rights reserved.</span>
+      <span>Swavan Studio Documentation</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
 const entries = Array.from(document.querySelectorAll('.command'));
 const groups = Array.from(document.querySelectorAll('.reference-group'));
 document.getElementById('command-search').addEventListener('input', event => {
@@ -1166,7 +1244,7 @@ document.getElementById('command-search').addEventListener('input', event => {
 });
 </script><script>
 const contents = document.querySelector('.toc');
-const wideDocs = matchMedia('(min-width: 1241px)');
+const wideDocs = matchMedia('(min-width: 1141px)');
 const syncContents = () => { contents.open = wideDocs.matches; };
 syncContents();
 wideDocs.addEventListener('change', syncContents);
@@ -1182,6 +1260,6 @@ const sectionObserver = new IntersectionObserver(entries => {
  const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
  if (!visible.length) return;
  sectionLinks.forEach(link => { if (link.hash === '#' + visible[0].target.id) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
-}, { rootMargin: '-5% 0px -65% 0px', threshold: 0 });
+}, { rootMargin: '-12% 0px -65% 0px', threshold: 0 });
 observedSections.forEach(section => sectionObserver.observe(section));
 </script></body></html>

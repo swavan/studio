@@ -1,14 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
-    <title>Privacy Policy - Swavan Studio</title>
-    <link rel="stylesheet" href="legal.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — Swavan Studio</title>
+  <link rel="canonical" href="https://studio.swavan.io/privacy-policy.html">
+  <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('swavan-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="legal.css">
 </head>
 <body>
-    <div class="container">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Swavan Studio home">
+        <img src="public/icon.svg" alt="" width="28" height="28">
+        <span>Swavan Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <span class="theme-text">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#download">Download</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="thanks.html">Open Source Thanks</a>
+      </nav>
+    </div>
+  </header>
+  <main class="legal-shell">
+    <div class="legal-card">
+        <span class="legal-eyebrow">Swavan Studio / Legal</span>
         <h1>Privacy Policy</h1>
         <p class="last-updated"><strong>Effective Date:</strong> December, 2025<br>
         <strong>Last Updated:</strong> September 26, 2026</p>
@@ -192,11 +246,51 @@
             <li>Non-discrimination for exercising your CCPA rights</li>
         </ul>
 
-        <div class="footer">
-            <p><a href="index.html">Home</a> · <a href="terms-and-conditions.html">Terms and Conditions</a> · <a href="thanks.html">Open Source Thanks</a></p>
-            <p>&copy; 2026 Swavan Studio. All rights reserved.</p>
-            <p>This privacy policy was last updated on September 26, 2026</p>
-        </div>
     </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="public/icon.svg" alt="" width="28" height="28">
+            <span>Swavan Studio</span>
+          </a>
+          <p>Cross-platform SSH connection manager, remote desktop client, database workspace, and operations toolkit.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="index.html#overview">Overview</a></li>
+            <li><a href="index.html#product-tour">Product Tour</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="index.html#download">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="docs.html">s2s CLI Reference</a></li>
+            <li><a href="health.html">Health &amp; Dashboards</a></li>
+            <li><a href="https://github.com/swavan/studio/releases/latest">GitHub Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; Support</h2>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="thanks.html">Open Source Thanks</a></li>
+            <li><a href="mailto:studio@swavan.io">studio@swavan.io</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Swavan Studio. All rights reserved.</span>
+        <span>This privacy policy was last updated on September 26, 2026</span>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
