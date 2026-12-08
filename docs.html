@@ -66,7 +66,7 @@
 <div class="doc-layout">
 <main class="doc-main" id="doc-content">
 <div class="doc-intro"><span class="eyebrow">Swavan Studio / Documentation</span><h1>The s2s command line.</h1><p>Manage connections, profiles, scripts, notes, and secrets from your terminal.</p>
-<div class="doc-meta"><span>REFERENCE / v0.2.13</span><span>124 commands · Verified October 4, 2026</span></div></div>
+<div class="doc-meta"><span>REFERENCE / v0.2.20</span><span>278 commands · Verified December 7, 2026</span></div></div>
 <section id="install"><h2>Install the app and CLI</h2><p>The installer installs Studio and <code>s2s</code>. Manual downloads are available from <a href="https://github.com/swavan/studio/releases/latest">GitHub Releases</a>.</p><h3>macOS / Linux</h3><div class="code-block"><div class="code-toolbar"><span>Terminal</span><button type="button" class="copy-code" aria-label="Copy command example">Copy</button></div><pre><code>curl -fsSL https://studio.swavan.io/install.sh | sh</code></pre></div><h3>Windows PowerShell</h3><div class="code-block"><div class="code-toolbar"><span>PowerShell</span><button type="button" class="copy-code" aria-label="Copy command example">Copy</button></div><pre><code>irm https://studio.swavan.io/install.ps1 | iex</code></pre></div><p>Check the installed version and available commands:</p><div class="code-block"><div class="code-toolbar"><span>Terminal</span><button type="button" class="copy-code" aria-label="Copy command example">Copy</button></div><pre><code>s2s --version
 s2s --help</code></pre></div></section>
 <section id="start"><h2>Choose a profile</h2><p>List profiles and use a returned profile ID. Replace example IDs and host names with your own values.</p><div class="code-block"><div class="code-toolbar"><span>Terminal</span><button type="button" class="copy-code" aria-label="Copy command example">Copy</button></div><pre><code>s2s profile list
@@ -99,32 +99,686 @@ source ./s2s-completion.zsh</code></pre></div></section>
 <section id="help"><h2>Read the reference</h2><p>Each entry below contains the installed CLI’s exact help output, including required arguments, defaults, options, and accepted values. Parent entries show options shared by their subcommands. Run help locally if your version differs.</p><div class="code-block"><div class="code-toolbar"><span>Terminal</span><button type="button" class="copy-code" aria-label="Copy command example">Copy</button></div><pre><code>s2s ssh --help
 s2s ssh create --help
 s2s memory folder --help</code></pre></div><p>The help output does not define the full JSON schema for RDP, database, SSH edit, or secret records. Those commands are documented below without invented payloads. Delete and purge commands remove saved data; check their exact options before using them.</p><p>Examples illustrate command syntax. Remote connections, writes, secret exports, and sync operations were not executed while preparing this page.</p></section>
-<section id="reference"><h2>Command reference</h2><label class="search-label" for="command-search">Find a command or option</label><input type="search" id="command-search" placeholder="Try ssh connect, --profile, or export" autocomplete="off"><p id="search-status" role="status">124 command entries. Expand any entry to see its help.</p></section>
+<section id="reference"><h2>Command reference</h2><label class="search-label" for="command-search">Find a command or option</label><input type="search" id="command-search" placeholder="Try ssh connect, --profile, or export" autocomplete="off"><p id="search-status" role="status">278 command entries. Expand any entry to see its help.</p></section>
 <section class="reference-group" id="s2s"><h2>Top-level CLI</h2><details class="command" id="command-root"><summary><code>s2s</code><span class="command-description">Command help</span></summary><pre><code>Swavan Studio desktop CLI
 
 Usage: s2s &lt;COMMAND&gt;
 
 Commands:
-  completion    Print a shell completion script to stdout
-  experimental  Manage access to features that are still under active development
-  profile
-  ssh
-  vnc
-  docker
-  kubernetes    Manage saved Kubernetes hosts in the selected CLI profile
-  script        Manage saved shell scripts for a profile
-  skill         Print or sync the Swavan Studio agent skill
-  snippet
-  memory        Manage Memory notes, folders, and links
-  secret        Manage encrypted profile secrets and connection attachments
-  rdp
-  database
-  sync          Configure and check S3-compatible application sync storage
-  help          Print this message or the help of the given subcommand(s)
+  ai               Discover agents and run licensed experimental autonomous workflows
+  backup           Back up or inspect a whole install as a .swvproject file
+  license          Inspect offline access and recover licenses without unlocking a vault
+  completion       Print a shell completion script to stdout
+  experimental     Manage access to features that are still under active development
+  profile          
+  ssh              
+  vnc              
+  docker           
+  kubernetes       Manage saved Kubernetes hosts in the selected CLI profile
+  script           Manage saved shell scripts for a profile
+  skill            Print or sync the Swavan Studio agent skill
+  snippet          
+  memory           Manage Memory notes, folders, and links
+  job              Manage scheduled jobs (experimental Job Runner)
+  secret           Manage encrypted profile secrets and connection attachments
+  rdp              
+  database         
+  database-plugin  Install and use separately packaged database backends
+  speech           Install, check and remove the downloaded speech models
+  storage          Inspect storage providers and manage File Explorer storage connections
+  sync             Configure and check S3-compatible application sync storage
+  help             Print this message or the help of the given subcommand(s)
 
 Options:
   -h, --help     Print help
   -V, --version  Print version</code></pre></details></section>
+<section class="reference-group" id="ai"><h2>AI &amp; workflows</h2><p>Discover agents, index local knowledge bases, manage autonomous workflow runs, and run the persistent AI runner.</p><details class="command" id="s2s-ai"><summary><code>s2s ai</code><span class="command-description">Command help</span></summary><pre><code>Discover agents and run licensed experimental autonomous workflows
+
+Usage: s2s ai [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  runtimes                 
+  install-runtime          
+  remove-runtime           
+  runner-start             
+  runner-status            
+  runner-stop              
+  runner-uninstall         Stop this profile&#x27;s AI work, disable schedules, revoke pairings and remove its host identity. Preserves history, worktrees and installed providers
+  runner-grants            
+  runner-revoke            
+  runner-forward           Forward a single JSON-RPC request from stdin to this host&#x27;s persistent owner
+  runner-init              Create a runner identity in the platform secure credential store
+  runner-export            Export pairing material to a new private file; never prints the token
+  runner-serve             Own and execute workflows independently of the desktop/mobile UI
+  enable                   Enable the AI module for this profile (requires experimental + license)
+  disable                  
+  discover                 
+  connections              
+  test-connection          
+  save-connection          
+  delete-connection        
+  workflows                
+  session                  
+  follow-up                
+  finish-session           
+  contexts                 
+  knowledge                Search the local knowledge base
+  knowledge-index          Re-index notes into the knowledge base
+  knowledge-status         Report which embedding model is installed
+  knowledge-install-model  Download and verify an embedding model
+  context-notes            
+  capture-context          
+  context                  
+  delete-context           
+  retention                
+  save-retention           
+  prune-runs               
+  workflow                 
+  templates                
+  template                 
+  delete-template          
+  delete-workflow          
+  schedules                
+  schedule                 
+  save-schedule            
+  delete-schedule          
+  save-workflow            
+  validate                 
+  run                      Run a workflow and wait; this process owns execution until it finishes
+  runs                     
+  run-definition           Print the definition a run was admitted with, as JSON
+  events                   
+  status                   
+  node                     
+  workspaces               
+  artifacts                
+  artifact                 
+  download-artifact        
+  diff                     
+  delete-run               
+  pause                    
+  resume                   
+  cancel                   Emergency cancellation is available even after license revocation
+  retry                    Run the unfinished steps of a settled run again, keeping what succeeded
+  runner-at-login          Register this profile&#x27;s runner to start again at login
+  abandon-task             Stop waiting on a step&#x27;s remote task when the agent cannot be asked
+  help                     Print this message or the help of the given subcommand(s)
+
+Options:
+      --profile &lt;PROFILE&gt;  
+      --runner &lt;RUNNER&gt;    
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-ai-runtimes"><summary><code>s2s ai runtimes</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai runtimes
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-install-runtime"><summary><code>s2s ai install-runtime</code><span class="command-description">Install package</span></summary><pre><code>Usage: s2s ai install-runtime --provider &lt;PROVIDER&gt; --version &lt;VERSION&gt;
+
+Options:
+      --provider &lt;PROVIDER&gt;  [possible values: codex, claude, gemini]
+      --version &lt;VERSION&gt;    
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-ai-remove-runtime"><summary><code>s2s ai remove-runtime</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai remove-runtime --provider &lt;PROVIDER&gt; --version &lt;VERSION&gt;
+
+Options:
+      --provider &lt;PROVIDER&gt;  [possible values: codex, claude, gemini]
+      --version &lt;VERSION&gt;    
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-ai-runner-start"><summary><code>s2s ai runner-start</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai runner-start [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;  [default: 127.0.0.1:9814]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-runner-status"><summary><code>s2s ai runner-status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s ai runner-status [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;  [default: 127.0.0.1:9814]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-runner-stop"><summary><code>s2s ai runner-stop</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai runner-stop [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;  [default: 127.0.0.1:9814]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-runner-uninstall"><summary><code>s2s ai runner-uninstall</code><span class="command-description">Command help</span></summary><pre><code>Stop this profile&#x27;s AI work, disable schedules, revoke pairings and remove its host identity. Preserves history, worktrees and installed providers
+
+Usage: s2s ai runner-uninstall
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-runner-grants"><summary><code>s2s ai runner-grants</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai runner-grants
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-runner-revoke"><summary><code>s2s ai runner-revoke</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai runner-revoke &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-runner-forward"><summary><code>s2s ai runner-forward</code><span class="command-description">Command help</span></summary><pre><code>Forward a single JSON-RPC request from stdin to this host&#x27;s persistent owner
+
+Usage: s2s ai runner-forward [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;  [default: 127.0.0.1:9814]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-runner-init"><summary><code>s2s ai runner-init</code><span class="command-description">Command help</span></summary><pre><code>Create a runner identity in the platform secure credential store
+
+Usage: s2s ai runner-init --hostname &lt;HOSTNAME&gt;
+
+Options:
+      --hostname &lt;HOSTNAME&gt;  
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-ai-runner-export"><summary><code>s2s ai runner-export</code><span class="command-description">Export data</span></summary><pre><code>Export pairing material to a new private file; never prints the token
+
+Usage: s2s ai runner-export [OPTIONS] --file &lt;FILE&gt; --endpoint &lt;ENDPOINT&gt;
+
+Options:
+      --file &lt;FILE&gt;          
+      --endpoint &lt;ENDPOINT&gt;  
+      --role &lt;ROLE&gt;          [default: operate]
+      --days &lt;DAYS&gt;          [default: 30]
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-ai-runner-serve"><summary><code>s2s ai runner-serve</code><span class="command-description">Command help</span></summary><pre><code>Own and execute workflows independently of the desktop/mobile UI
+
+Usage: s2s ai runner-serve [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;  [default: 127.0.0.1:9814]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-enable"><summary><code>s2s ai enable</code><span class="command-description">Enable feature</span></summary><pre><code>Enable the AI module for this profile (requires experimental + license)
+
+Usage: s2s ai enable
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-disable"><summary><code>s2s ai disable</code><span class="command-description">Disable feature</span></summary><pre><code>Usage: s2s ai disable
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-discover"><summary><code>s2s ai discover</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai discover [OPTIONS]
+
+Options:
+      --network  
+  -h, --help     Print help</code></pre></details><details class="command" id="s2s-ai-connections"><summary><code>s2s ai connections</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai connections
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-test-connection"><summary><code>s2s ai test-connection</code><span class="command-description">Test connection</span></summary><pre><code>Usage: s2s ai test-connection &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-save-connection"><summary><code>s2s ai save-connection</code><span class="command-description">Save entry</span></summary><pre><code>Usage: s2s ai save-connection --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ai-delete-connection"><summary><code>s2s ai delete-connection</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-connection &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-workflows"><summary><code>s2s ai workflows</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai workflows
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-session"><summary><code>s2s ai session</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai session &lt;RUN_ID&gt; &lt;NODE_ID&gt;
+
+Arguments:
+  &lt;RUN_ID&gt;   
+  &lt;NODE_ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-follow-up"><summary><code>s2s ai follow-up</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai follow-up [OPTIONS] --file &lt;FILE&gt; &lt;RUN_ID&gt; &lt;NODE_ID&gt;
+
+Arguments:
+  &lt;RUN_ID&gt;   
+  &lt;NODE_ID&gt;  
+
+Options:
+      --file &lt;FILE&gt;              UTF-8 instructions file, or - for stdin. Never a plaintext credential flag
+      --request-id &lt;REQUEST_ID&gt;  [default: 01a25359-44c9-7ac3-aac3-5168a463ac3d]
+  -h, --help                     Print help</code></pre></details><details class="command" id="s2s-ai-finish-session"><summary><code>s2s ai finish-session</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai finish-session &lt;RUN_ID&gt; &lt;NODE_ID&gt;
+
+Arguments:
+  &lt;RUN_ID&gt;   
+  &lt;NODE_ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-contexts"><summary><code>s2s ai contexts</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai contexts
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-knowledge"><summary><code>s2s ai knowledge</code><span class="command-description">Search entries</span></summary><pre><code>Search the local knowledge base
+
+Usage: s2s ai knowledge [OPTIONS] &lt;QUERY&gt;
+
+Arguments:
+  &lt;QUERY&gt;  
+
+Options:
+      --limit &lt;LIMIT&gt;  [default: 10]
+  -h, --help           Print help</code></pre></details><details class="command" id="s2s-ai-knowledge-index"><summary><code>s2s ai knowledge-index</code><span class="command-description">Command help</span></summary><pre><code>Re-index notes into the knowledge base
+
+Usage: s2s ai knowledge-index
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-knowledge-status"><summary><code>s2s ai knowledge-status</code><span class="command-description">Check status</span></summary><pre><code>Report which embedding model is installed
+
+Usage: s2s ai knowledge-status
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-knowledge-install-model"><summary><code>s2s ai knowledge-install-model</code><span class="command-description">Install package</span></summary><pre><code>Download and verify an embedding model
+
+Usage: s2s ai knowledge-install-model [OPTIONS]
+
+Options:
+      --model &lt;MODEL&gt;  
+  -h, --help           Print help</code></pre></details><details class="command" id="s2s-ai-context-notes"><summary><code>s2s ai context-notes</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai context-notes [OPTIONS]
+
+Options:
+      --query &lt;QUERY&gt;  [default: &quot;&quot;]
+  -h, --help           Print help</code></pre></details><details class="command" id="s2s-ai-capture-context"><summary><code>s2s ai capture-context</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai capture-context [OPTIONS] --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;              
+      --request-id &lt;REQUEST_ID&gt;  [default: 01a25359-45b1-7711-911a-afba500edb44]
+  -h, --help                     Print help</code></pre></details><details class="command" id="s2s-ai-context"><summary><code>s2s ai context</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai context &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-delete-context"><summary><code>s2s ai delete-context</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-context &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-retention"><summary><code>s2s ai retention</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai retention
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-save-retention"><summary><code>s2s ai save-retention</code><span class="command-description">Save entry</span></summary><pre><code>Usage: s2s ai save-retention [OPTIONS] --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;                            
+      --expected-revision &lt;EXPECTED_REVISION&gt;  [default: 0]
+  -h, --help                                   Print help</code></pre></details><details class="command" id="s2s-ai-prune-runs"><summary><code>s2s ai prune-runs</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai prune-runs
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-workflow"><summary><code>s2s ai workflow</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai workflow &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-templates"><summary><code>s2s ai templates</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai templates
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-template"><summary><code>s2s ai template</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai template &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-delete-template"><summary><code>s2s ai delete-template</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-template &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-delete-workflow"><summary><code>s2s ai delete-workflow</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-workflow --expected-revision &lt;EXPECTED_REVISION&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --expected-revision &lt;EXPECTED_REVISION&gt;  
+  -h, --help                                   Print help</code></pre></details><details class="command" id="s2s-ai-schedules"><summary><code>s2s ai schedules</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai schedules
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-schedule"><summary><code>s2s ai schedule</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai schedule &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-save-schedule"><summary><code>s2s ai save-schedule</code><span class="command-description">Save entry</span></summary><pre><code>Usage: s2s ai save-schedule [OPTIONS] --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;                            
+      --expected-revision &lt;EXPECTED_REVISION&gt;  [default: 0]
+  -h, --help                                   Print help</code></pre></details><details class="command" id="s2s-ai-delete-schedule"><summary><code>s2s ai delete-schedule</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-schedule --expected-revision &lt;EXPECTED_REVISION&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --expected-revision &lt;EXPECTED_REVISION&gt;  
+  -h, --help                                   Print help</code></pre></details><details class="command" id="s2s-ai-save-workflow"><summary><code>s2s ai save-workflow</code><span class="command-description">Save entry</span></summary><pre><code>Usage: s2s ai save-workflow [OPTIONS] --file &lt;FILE&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --file &lt;FILE&gt;                            
+      --expected-revision &lt;EXPECTED_REVISION&gt;  [default: 0]
+  -h, --help                                   Print help</code></pre></details><details class="command" id="s2s-ai-validate"><summary><code>s2s ai validate</code><span class="command-description">Validate input</span></summary><pre><code>Usage: s2s ai validate --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ai-run"><summary><code>s2s ai run</code><span class="command-description">Run command</span></summary><pre><code>Run a workflow and wait; this process owns execution until it finishes
+
+Usage: s2s ai run --file &lt;FILE&gt; --request-id &lt;REQUEST_ID&gt;
+
+Options:
+      --file &lt;FILE&gt;              
+      --request-id &lt;REQUEST_ID&gt;  
+  -h, --help                     Print help</code></pre></details><details class="command" id="s2s-ai-runs"><summary><code>s2s ai runs</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai runs [OPTIONS]
+
+Options:
+      --before &lt;BEFORE&gt;  
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-run-definition"><summary><code>s2s ai run-definition</code><span class="command-description">Command help</span></summary><pre><code>Print the definition a run was admitted with, as JSON
+
+Usage: s2s ai run-definition &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-events"><summary><code>s2s ai events</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai events [OPTIONS] &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --after &lt;AFTER&gt;  [default: 0]
+  -h, --help           Print help</code></pre></details><details class="command" id="s2s-ai-status"><summary><code>s2s ai status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s ai status &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-node"><summary><code>s2s ai node</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai node &lt;ID&gt; &lt;NODE_ID&gt;
+
+Arguments:
+  &lt;ID&gt;       
+  &lt;NODE_ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-workspaces"><summary><code>s2s ai workspaces</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai workspaces &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-artifacts"><summary><code>s2s ai artifacts</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ai artifacts &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-artifact"><summary><code>s2s ai artifact</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai artifact [OPTIONS] &lt;ID&gt; &lt;ARTIFACT_ID&gt;
+
+Arguments:
+  &lt;ID&gt;           
+  &lt;ARTIFACT_ID&gt;  
+
+Options:
+      --offset &lt;OFFSET&gt;  [default: 0]
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ai-download-artifact"><summary><code>s2s ai download-artifact</code><span class="command-description">Download data</span></summary><pre><code>Usage: s2s ai download-artifact --file &lt;FILE&gt; &lt;ID&gt; &lt;ARTIFACT_ID&gt;
+
+Arguments:
+  &lt;ID&gt;           
+  &lt;ARTIFACT_ID&gt;  
+
+Options:
+      --file &lt;FILE&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ai-diff"><summary><code>s2s ai diff</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ai diff &lt;ID&gt; &lt;INDEX&gt;
+
+Arguments:
+  &lt;ID&gt;     
+  &lt;INDEX&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-delete-run"><summary><code>s2s ai delete-run</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ai delete-run &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-pause"><summary><code>s2s ai pause</code><span class="command-description">Pause run</span></summary><pre><code>Usage: s2s ai pause &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-resume"><summary><code>s2s ai resume</code><span class="command-description">Resume run</span></summary><pre><code>Usage: s2s ai resume &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-cancel"><summary><code>s2s ai cancel</code><span class="command-description">Cancel run</span></summary><pre><code>Emergency cancellation is available even after license revocation
+
+Usage: s2s ai cancel &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-retry"><summary><code>s2s ai retry</code><span class="command-description">Retry run</span></summary><pre><code>Run the unfinished steps of a settled run again, keeping what succeeded
+
+Usage: s2s ai retry &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ai-runner-at-login"><summary><code>s2s ai runner-at-login</code><span class="command-description">Command help</span></summary><pre><code>Register this profile&#x27;s runner to start again at login.
+
+`runner-start` already survives the desktop UI closing — the runner is spawned detached — but not a reboot or a logout. This hands it to launchd, systemd or Task Scheduler so a host that restarts overnight comes back with an owner, and the schedules pointed at it keep firing. Opt-in: nothing registers itself.
+
+Usage: s2s ai runner-at-login [OPTIONS]
+
+Options:
+      --listen &lt;LISTEN&gt;
+          [default: 127.0.0.1:9814]
+
+      --remove
+          Remove the registration instead of creating it
+
+      --status
+          Report whether it is registered, changing nothing
+
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details><details class="command" id="s2s-ai-abandon-task"><summary><code>s2s ai abandon-task</code><span class="command-description">Command help</span></summary><pre><code>Stop waiting on a step&#x27;s remote task when the agent cannot be asked.
+
+For a step the sweep left unknown and recovery cannot resolve, which no retry will touch. Records it failed, never succeeded: the work may still have happened, and this says only that nobody is waiting for the answer any more.
+
+Usage: s2s ai abandon-task &lt;ID&gt; &lt;NODE&gt;
+
+Arguments:
+  &lt;ID&gt;
+          
+
+  &lt;NODE&gt;
+          
+
+Options:
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details></section>
+<section class="reference-group" id="backup"><h2>Backups</h2><p>Export, inspect, verify, import, and schedule full-install .swvproject backups.</p><details class="command" id="s2s-backup"><summary><code>s2s backup</code><span class="command-description">Command help</span></summary><pre><code>Back up or inspect a whole install as a .swvproject file
+
+Usage: s2s backup [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  schedule  Configure or inspect the unattended backup schedule (#755)
+  export    Write a `.swvproject` backup of the active profile
+  inspect   Report what a `.swvproject` contains. Needs no password
+  import    Restore a `.swvproject` into this install
+  verify    Check a `.swvproject` decrypts and is not truncated or corrupt
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-backup-schedule"><summary><code>s2s backup schedule</code><span class="command-description">Command help</span></summary><pre><code>Configure or inspect the unattended backup schedule (#755)
+
+Usage: s2s backup schedule &lt;COMMAND&gt;
+
+Commands:
+  show   Print the schedule and what its last run did
+  set    Create or replace the schedule
+  run    Run the configured schedule now
+  clear  Switch the schedule off, leaving existing archives alone
+  help   Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-backup-schedule-show"><summary><code>s2s backup schedule show</code><span class="command-description">Inspect saved data</span></summary><pre><code>Print the schedule and what its last run did
+
+Usage: s2s backup schedule show [OPTIONS]
+
+Options:
+      --json  
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-backup-schedule-set"><summary><code>s2s backup schedule set</code><span class="command-description">Command help</span></summary><pre><code>Create or replace the schedule
+
+Usage: s2s backup schedule set [OPTIONS] --frequency &lt;FREQUENCY&gt;
+
+Options:
+      --frequency &lt;FREQUENCY&gt;  How often: `manual`, `nightly` or `weekly` [possible values: manual, nightly, weekly]
+      --at &lt;HH:MM&gt;             Local time of day, `HH:MM` [default: 03:00]
+      --day &lt;DAY&gt;              Day for `weekly`: mon, tue, wed, thu, fri, sat or sun [default: mon] [possible values: mon, tue, wed, thu, fri, sat, sun]
+      --directory &lt;DIR&gt;        Write archives into this folder. Mutually exclusive with `--s3-prefix`
+      --s3-prefix &lt;PREFIX&gt;     Upload archives under this prefix of the profile&#x27;s configured S3 sync bucket
+      --keep-last &lt;KEEP_LAST&gt;  How many archives to keep at the destination [default: 7]
+      --include-artifacts      Also capture AI artifact trees, which can be very large
+      --disabled               Leave the schedule configured but switched off
+      --password-env &lt;VAR&gt;     Environment variable holding the export password to store in the vault for unattended runs
+      --password-stdin         Read that password from the first line of stdin instead
+      --json                   
+  -h, --help                   Print help</code></pre></details><details class="command" id="s2s-backup-schedule-run"><summary><code>s2s backup schedule run</code><span class="command-description">Run command</span></summary><pre><code>Run the configured schedule now
+
+Usage: s2s backup schedule run [OPTIONS]
+
+Options:
+      --json  
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-backup-schedule-clear"><summary><code>s2s backup schedule clear</code><span class="command-description">Command help</span></summary><pre><code>Switch the schedule off, leaving existing archives alone
+
+Usage: s2s backup schedule clear
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-backup-export"><summary><code>s2s backup export</code><span class="command-description">Export data</span></summary><pre><code>Write a `.swvproject` backup of the active profile
+
+Usage: s2s backup export [OPTIONS] &lt;PATH&gt;
+
+Arguments:
+  &lt;PATH&gt;  Destination path. Must not already exist
+
+Options:
+      --password-env &lt;VAR&gt;     Environment variable holding the export password
+      --password-stdin         Read the export password from the first line of stdin
+      --no-secrets             Export structure without any credentials
+      --include-artifacts      Also capture AI artifact trees, which can be very large
+      --allow-partial-secrets  Accept a backup whose credentials are knowingly incomplete because some profile&#x27;s vault could not be unlocked
+      --json                   Emit the result as JSON
+  -h, --help                   Print help</code></pre></details><details class="command" id="s2s-backup-inspect"><summary><code>s2s backup inspect</code><span class="command-description">Inspect saved data</span></summary><pre><code>Report what a `.swvproject` contains. Needs no password
+
+Usage: s2s backup inspect [OPTIONS] &lt;PATH&gt;
+
+Arguments:
+  &lt;PATH&gt;  
+
+Options:
+      --json  
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-backup-import"><summary><code>s2s backup import</code><span class="command-description">Import data</span></summary><pre><code>Restore a `.swvproject` into this install.
+
+Reports without changing anything unless `--mode replace` is given.
+
+Usage: s2s backup import [OPTIONS] &lt;PATH&gt;
+
+Arguments:
+  &lt;PATH&gt;
+          
+
+Options:
+      --password-env &lt;VAR&gt;
+          Environment variable holding the export password
+
+      --password-stdin
+          Read the export password from the first line of stdin
+
+      --mode &lt;MODE&gt;
+          What to do. Omitted means a dry run
+
+          Possible values:
+          - dry-run:   Report only; change nothing
+          - replace:   Replace the current install wholesale
+          - merge:     Add the backup&#x27;s profiles alongside the existing ones
+          - selective: Merge, restricted to `--profile-id`
+
+      --yes
+          Required for `--mode replace`, which destroys the current install
+
+      --no-safety-backup
+          Skip the automatic pre-restore safety backup. Discouraged: a successful restore of the wrong archive becomes unrecoverable
+
+      --allow-partial-safety-backup
+          Accept a safety backup that could not capture every profile&#x27;s credentials, instead of stopping the restore
+
+      --overwrite-existing-secrets
+          Let the backup&#x27;s credentials replace credentials already held here under the same entry id
+
+      --profile-id &lt;ID&gt;
+          Profile id to bring in; repeat for several. Required by `--mode selective`
+
+      --json
+          
+
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details><details class="command" id="s2s-backup-verify"><summary><code>s2s backup verify</code><span class="command-description">Verify data</span></summary><pre><code>Check a `.swvproject` decrypts and is not truncated or corrupt
+
+Usage: s2s backup verify [OPTIONS] &lt;PATH&gt;
+
+Arguments:
+  &lt;PATH&gt;  
+
+Options:
+      --password-env &lt;VAR&gt;  Environment variable holding the export password
+      --password-stdin      Read the export password from the first line of stdin
+      --json                
+  -h, --help                Print help</code></pre></details></section>
+<section class="reference-group" id="license"><h2>Licenses</h2><p>Inspect offline access, import signed offline licenses and revocation bundles, and manage device activations without unlocking a vault.</p><details class="command" id="s2s-license"><summary><code>s2s license</code><span class="command-description">Command help</span></summary><pre><code>Inspect offline access and recover licenses without unlocking a vault
+
+Usage: s2s license &lt;COMMAND&gt;
+
+Commands:
+  status              Show installation-wide access decisions without profile prerequisites
+  import              Import a signed offline license file
+  remove              Remove the optional license while retaining organization restrictions
+  import-revocations  Import a signed revocation bundle
+  activation          Create a device activation request in a new file; never print its token
+  help                Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-license-status"><summary><code>s2s license status</code><span class="command-description">Check status</span></summary><pre><code>Show installation-wide access decisions without profile prerequisites
+
+Usage: s2s license status
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-license-import"><summary><code>s2s license import</code><span class="command-description">Import data</span></summary><pre><code>Import a signed offline license file
+
+Usage: s2s license import &lt;FILE&gt;
+
+Arguments:
+  &lt;FILE&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-license-remove"><summary><code>s2s license remove</code><span class="command-description">Delete entry</span></summary><pre><code>Remove the optional license while retaining organization restrictions
+
+Usage: s2s license remove
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-license-import-revocations"><summary><code>s2s license import-revocations</code><span class="command-description">Import data</span></summary><pre><code>Import a signed revocation bundle
+
+Usage: s2s license import-revocations &lt;FILE&gt;
+
+Arguments:
+  &lt;FILE&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-license-activation"><summary><code>s2s license activation</code><span class="command-description">Command help</span></summary><pre><code>Create a device activation request in a new file; never print its token
+
+Usage: s2s license activation --application-id &lt;APPLICATION_ID&gt; --out &lt;OUT&gt;
+
+Options:
+      --application-id &lt;APPLICATION_ID&gt;  
+      --out &lt;OUT&gt;                        
+  -h, --help                             Print help</code></pre></details></section>
 <section class="reference-group" id="completion"><h2>Shell completion</h2><p>Generate completion scripts for bash, elvish, fish, PowerShell, and zsh.</p><details class="command" id="s2s-completion"><summary><code>s2s completion</code><span class="command-description">Command help</span></summary><pre><code>Print a shell completion script to stdout
 
 Usage: s2s completion &lt;SHELL&gt;
@@ -145,18 +799,18 @@ Commands:
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
+      --profile &lt;PROFILE&gt;  
   -h, --help               Print help</code></pre></details><details class="command" id="s2s-experimental-status"><summary><code>s2s experimental status</code><span class="command-description">Check status</span></summary><pre><code>Show whether experimental features are enabled for the profile
 
 Usage: s2s experimental status
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-experimental-enable"><summary><code>s2s experimental enable</code><span class="command-description">Command help</span></summary><pre><code>Opt in to experimental features for the profile
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-experimental-enable"><summary><code>s2s experimental enable</code><span class="command-description">Enable feature</span></summary><pre><code>Opt in to experimental features for the profile
 
 Usage: s2s experimental enable
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-experimental-disable"><summary><code>s2s experimental disable</code><span class="command-description">Command help</span></summary><pre><code>Opt out of experimental features for the profile
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-experimental-disable"><summary><code>s2s experimental disable</code><span class="command-description">Disable feature</span></summary><pre><code>Opt out of experimental features for the profile
 
 Usage: s2s experimental disable
 
@@ -165,57 +819,57 @@ Options:
 <section class="reference-group" id="profile"><h2>Profiles</h2><p>List, create, update, unlock, and select CLI profiles. The use command unlocks a profile and shows its identity; default selects the profile used by CLI commands.</p><details class="command" id="s2s-profile"><summary><code>s2s profile</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s profile &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
+  list     
+  get      
+  create   
+  update   
+  delete   
   default  Show or change the default profile for CLI commands
   use      Unlock a profile and show its identity
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-list"><summary><code>s2s profile list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s profile list
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-list"><summary><code>s2s profile list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s profile list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-get"><summary><code>s2s profile get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s profile get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-get"><summary><code>s2s profile get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s profile get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-create"><summary><code>s2s profile create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s profile create [OPTIONS] --display-name &lt;DISPLAY_NAME&gt; --username &lt;USERNAME&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-create"><summary><code>s2s profile create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s profile create [OPTIONS] --display-name &lt;DISPLAY_NAME&gt; --username &lt;USERNAME&gt;
 
 Options:
-      --display-name &lt;DISPLAY_NAME&gt;
-      --username &lt;USERNAME&gt;
+      --display-name &lt;DISPLAY_NAME&gt;              
+      --username &lt;USERNAME&gt;                      
       --email &lt;EMAIL&gt;                            [default: &quot;&quot;]
       --avatar-base64 &lt;AVATAR_BASE64&gt;            [default: &quot;&quot;]
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-profile-update"><summary><code>s2s profile update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s profile update [OPTIONS] --display-name &lt;DISPLAY_NAME&gt; --username &lt;USERNAME&gt; &lt;ID&gt;
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-profile-update"><summary><code>s2s profile update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s profile update [OPTIONS] --display-name &lt;DISPLAY_NAME&gt; --username &lt;USERNAME&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --display-name &lt;DISPLAY_NAME&gt;
-      --username &lt;USERNAME&gt;
+      --display-name &lt;DISPLAY_NAME&gt;              
+      --username &lt;USERNAME&gt;                      
       --email &lt;EMAIL&gt;                            [default: &quot;&quot;]
       --avatar-base64 &lt;AVATAR_BASE64&gt;            [default: &quot;&quot;]
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-profile-delete"><summary><code>s2s profile delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s profile delete [OPTIONS] &lt;ID&gt;
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-profile-delete"><summary><code>s2s profile delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s profile delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
   -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-profile-default"><summary><code>s2s profile default</code><span class="command-description">Command help</span></summary><pre><code>Show or change the default profile for CLI commands
 
 Usage: s2s profile default [ID]
 
 Arguments:
-  [ID]
+  [ID]  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-profile-use"><summary><code>s2s profile use</code><span class="command-description">Command help</span></summary><pre><code>Unlock a profile and show its identity
@@ -223,115 +877,115 @@ Options:
 Usage: s2s profile use &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details></section>
 <section class="reference-group" id="ssh"><h2>SSH</h2><p>Manage saved SSH connections, test connections, start an agent, or connect through Studio or the system OpenSSH client.</p><details class="command" id="s2s-ssh"><summary><code>s2s ssh</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ssh [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  edit
-  delete
-  purge
-  load
-  test
-  agent
+  list              
+  get               
+  create            
+  update            
+  edit              
+  delete            
+  purge             
+  load              
+  test              
+  agent             
   agent-auto-check  Configure automatic `ssh-add -l` checks after the agent starts
-  connect
+  connect           
   help              Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-list"><summary><code>s2s ssh list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s ssh list [OPTIONS]
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-list"><summary><code>s2s ssh list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s ssh list [OPTIONS]
 
 Options:
       --page &lt;PAGE&gt;      [default: 1]
       --size &lt;SIZE&gt;      [default: 50]
-      --search &lt;SEARCH&gt;
-  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ssh-get"><summary><code>s2s ssh get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s ssh get &lt;ID&gt;
+      --search &lt;SEARCH&gt;  
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-ssh-get"><summary><code>s2s ssh get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s ssh get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-create"><summary><code>s2s ssh create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s ssh create [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; --username &lt;USERNAME&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-create"><summary><code>s2s ssh create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s ssh create [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; --username &lt;USERNAME&gt;
 
 Options:
-      --name &lt;NAME&gt;
+      --name &lt;NAME&gt;                              
       --description &lt;DESCRIPTION&gt;                [default: &quot;&quot;]
-      --host &lt;HOST&gt;
+      --host &lt;HOST&gt;                              
       --port &lt;PORT&gt;                              [default: 22]
-      --username &lt;USERNAME&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-      --private-key-path &lt;PRIVATE_KEY_PATH&gt;
-      --private-key &lt;PRIVATE_KEY&gt;
-      --passphrase-env &lt;PASSPHRASE_ENV&gt;
-      --key-and-password
-      --ssh-agent
-      --landing-path &lt;LANDING_PATH&gt;
+      --username &lt;USERNAME&gt;                      
+      --password-env &lt;PASSWORD_ENV&gt;              
+      --private-key-path &lt;PRIVATE_KEY_PATH&gt;      
+      --private-key &lt;PRIVATE_KEY&gt;                
+      --passphrase-env &lt;PASSPHRASE_ENV&gt;          
+      --key-and-password                         
+      --ssh-agent                                
+      --landing-path &lt;LANDING_PATH&gt;              
       --os-type &lt;OS_TYPE&gt;                        [default: auto]
-      --agent-forwarding
-      --use-mosh
+      --agent-forwarding                         
+      --use-mosh                                 
       --connection-timeout &lt;CONNECTION_TIMEOUT&gt;  [default: 30]
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-update"><summary><code>s2s ssh update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s ssh update [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; --username &lt;USERNAME&gt; &lt;ID&gt;
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-update"><summary><code>s2s ssh update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s ssh update [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; --username &lt;USERNAME&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --name &lt;NAME&gt;
+      --name &lt;NAME&gt;                              
       --description &lt;DESCRIPTION&gt;                [default: &quot;&quot;]
-      --host &lt;HOST&gt;
+      --host &lt;HOST&gt;                              
       --port &lt;PORT&gt;                              [default: 22]
-      --username &lt;USERNAME&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-      --private-key-path &lt;PRIVATE_KEY_PATH&gt;
-      --private-key &lt;PRIVATE_KEY&gt;
-      --passphrase-env &lt;PASSPHRASE_ENV&gt;
-      --key-and-password
-      --ssh-agent
-      --landing-path &lt;LANDING_PATH&gt;
+      --username &lt;USERNAME&gt;                      
+      --password-env &lt;PASSWORD_ENV&gt;              
+      --private-key-path &lt;PRIVATE_KEY_PATH&gt;      
+      --private-key &lt;PRIVATE_KEY&gt;                
+      --passphrase-env &lt;PASSPHRASE_ENV&gt;          
+      --key-and-password                         
+      --ssh-agent                                
+      --landing-path &lt;LANDING_PATH&gt;              
       --os-type &lt;OS_TYPE&gt;                        [default: auto]
-      --agent-forwarding
-      --use-mosh
+      --agent-forwarding                         
+      --use-mosh                                 
       --connection-timeout &lt;CONNECTION_TIMEOUT&gt;  [default: 30]
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-edit"><summary><code>s2s ssh edit</code><span class="command-description">Edit a record</span></summary><pre><code>Usage: s2s ssh edit --json &lt;JSON&gt; &lt;ID&gt;
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-ssh-edit"><summary><code>s2s ssh edit</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s ssh edit --json &lt;JSON&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --json &lt;JSON&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ssh-delete"><summary><code>s2s ssh delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s ssh delete [OPTIONS] &lt;ID&gt;
+      --json &lt;JSON&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ssh-delete"><summary><code>s2s ssh delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ssh delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-ssh-purge"><summary><code>s2s ssh purge</code><span class="command-description">Remove all records</span></summary><pre><code>Usage: s2s ssh purge [OPTIONS]
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-ssh-purge"><summary><code>s2s ssh purge</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s ssh purge [OPTIONS]
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details><details class="command" id="s2s-ssh-load"><summary><code>s2s ssh load</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ssh load --from &lt;FROM&gt;
 
 Options:
-      --from &lt;FROM&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ssh-test"><summary><code>s2s ssh test</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ssh test &lt;ID&gt;
+      --from &lt;FROM&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-ssh-test"><summary><code>s2s ssh test</code><span class="command-description">Test connection</span></summary><pre><code>Usage: s2s ssh test &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-agent"><summary><code>s2s ssh agent</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s ssh agent &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-agent-auto-check"><summary><code>s2s ssh agent-auto-check</code><span class="command-description">Command help</span></summary><pre><code>Configure automatic `ssh-add -l` checks after the agent starts
@@ -342,10 +996,10 @@ Arguments:
   &lt;MODE&gt;  [possible values: on, off, status]
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-connect"><summary><code>s2s ssh connect</code><span class="command-description">Open a connection</span></summary><pre><code>Usage: s2s ssh connect [OPTIONS] &lt;ID&gt; [-- &lt;ARGS&gt;...]
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-ssh-connect"><summary><code>s2s ssh connect</code><span class="command-description">Open connection</span></summary><pre><code>Usage: s2s ssh connect [OPTIONS] &lt;ID&gt; [-- &lt;ARGS&gt;...]
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;       
   [ARGS]...  Arguments passed to OpenSSH. Requires --shell
 
 Options:
@@ -355,51 +1009,51 @@ Options:
 <section class="reference-group" id="vnc"><h2>VNC</h2><p>Manage saved VNC connections and open them with fullscreen or test options.</p><details class="command" id="s2s-vnc"><summary><code>s2s vnc</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s vnc [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
-  purge
-  connect
-  status
+  list     
+  get      
+  create   
+  update   
+  delete   
+  purge    
+  connect  
+  status   
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-vnc-list"><summary><code>s2s vnc list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s vnc list [OPTIONS]
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-vnc-list"><summary><code>s2s vnc list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s vnc list [OPTIONS]
 
 Options:
       --page &lt;PAGE&gt;      [default: 1]
       --size &lt;SIZE&gt;      [default: 50]
-      --search &lt;SEARCH&gt;
-  -h, --help             Print help</code></pre></details><details class="command" id="s2s-vnc-get"><summary><code>s2s vnc get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s vnc get &lt;ID&gt;
+      --search &lt;SEARCH&gt;  
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-vnc-get"><summary><code>s2s vnc get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s vnc get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-vnc-create"><summary><code>s2s vnc create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s vnc create [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-vnc-create"><summary><code>s2s vnc create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s vnc create [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt;
 
 Options:
       --name &lt;NAME&gt;
-
+          
       --host &lt;HOST&gt;
-
+          
       --port &lt;PORT&gt;
           [default: 5900]
       --mode &lt;MODE&gt;
           [default: direct] [possible values: direct, ssh-tunnel]
       --ssh-connection-id &lt;SSH_CONNECTION_ID&gt;
-
+          
       --username &lt;USERNAME&gt;
-
+          
       --password-env &lt;PASSWORD_ENV&gt;
-
+          
       --color-depth &lt;COLOR_DEPTH&gt;
           [default: 32]
       --view-only
-
+          
       --jpeg-quality &lt;JPEG_QUALITY&gt;
           [default: 90]
       --auth-mode &lt;AUTH_MODE&gt;
@@ -407,30 +1061,30 @@ Options:
       --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
           [default: 30000]
   -h, --help
-          Print help</code></pre></details><details class="command" id="s2s-vnc-update"><summary><code>s2s vnc update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s vnc update [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; &lt;ID&gt;
+          Print help</code></pre></details><details class="command" id="s2s-vnc-update"><summary><code>s2s vnc update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s vnc update [OPTIONS] --name &lt;NAME&gt; --host &lt;HOST&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
       --name &lt;NAME&gt;
-
+          
       --host &lt;HOST&gt;
-
+          
       --port &lt;PORT&gt;
           [default: 5900]
       --mode &lt;MODE&gt;
           [default: direct] [possible values: direct, ssh-tunnel]
       --ssh-connection-id &lt;SSH_CONNECTION_ID&gt;
-
+          
       --username &lt;USERNAME&gt;
-
+          
       --password-env &lt;PASSWORD_ENV&gt;
-
+          
       --color-depth &lt;COLOR_DEPTH&gt;
           [default: 32]
       --view-only
-
+          
       --jpeg-quality &lt;JPEG_QUALITY&gt;
           [default: 90]
       --auth-mode &lt;AUTH_MODE&gt;
@@ -438,259 +1092,265 @@ Options:
       --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
           [default: 30000]
   -h, --help
-          Print help</code></pre></details><details class="command" id="s2s-vnc-delete"><summary><code>s2s vnc delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s vnc delete [OPTIONS] &lt;ID&gt;
+          Print help</code></pre></details><details class="command" id="s2s-vnc-delete"><summary><code>s2s vnc delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s vnc delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-vnc-purge"><summary><code>s2s vnc purge</code><span class="command-description">Remove all records</span></summary><pre><code>Usage: s2s vnc purge [OPTIONS]
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-vnc-purge"><summary><code>s2s vnc purge</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s vnc purge [OPTIONS]
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-vnc-connect"><summary><code>s2s vnc connect</code><span class="command-description">Open a connection</span></summary><pre><code>Usage: s2s vnc connect [OPTIONS] &lt;ID&gt;
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-vnc-connect"><summary><code>s2s vnc connect</code><span class="command-description">Open connection</span></summary><pre><code>Usage: s2s vnc connect [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --fullscreen
-      --test
+      --fullscreen  
+      --test        
   -h, --help        Print help</code></pre></details><details class="command" id="s2s-vnc-status"><summary><code>s2s vnc status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s vnc status &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details></section>
 <section class="reference-group" id="docker"><h2>Docker</h2><p>Manage Docker hosts or connect using local, SSH, or TCP modes.</p><details class="command" id="s2s-docker"><summary><code>s2s docker</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s docker &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
-  connect
+  list     
+  get      
+  create   
+  update   
+  delete   
+  connect  Open a saved Docker host without requiring the Docker CLI
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-list"><summary><code>s2s docker list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s docker list
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-list"><summary><code>s2s docker list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s docker list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-get"><summary><code>s2s docker get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s docker get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-get"><summary><code>s2s docker get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s docker get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-create"><summary><code>s2s docker create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s docker create [OPTIONS]
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-create"><summary><code>s2s docker create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s docker create [OPTIONS]
 
 Options:
-      --label &lt;LABEL&gt;
+      --label &lt;LABEL&gt;                            
       --mode &lt;MODE&gt;                              [default: local] [possible values: local, ssh, tcp]
-      --host &lt;HOST&gt;
-      --port &lt;PORT&gt;
-      --socket-path &lt;SOCKET_PATH&gt;
-      --runtime-type &lt;RUNTIME_TYPE&gt;
+      --host &lt;HOST&gt;                              
+      --port &lt;PORT&gt;                              
+      --socket-path &lt;SOCKET_PATH&gt;                
+      --runtime-type &lt;RUNTIME_TYPE&gt;              
       --ssh-method &lt;SSH_METHOD&gt;                  [possible values: native, tunnel]
-      --remote-socket-path &lt;REMOTE_SOCKET_PATH&gt;
-      --profile-id &lt;PROFILE_ID&gt;
-      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-docker-update"><summary><code>s2s docker update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s docker update [OPTIONS] &lt;ID&gt;
+      --remote-socket-path &lt;REMOTE_SOCKET_PATH&gt;  
+      --profile-id &lt;PROFILE_ID&gt;                  
+      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-docker-update"><summary><code>s2s docker update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s docker update [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --label &lt;LABEL&gt;
+      --label &lt;LABEL&gt;                            
       --mode &lt;MODE&gt;                              [default: local] [possible values: local, ssh, tcp]
-      --host &lt;HOST&gt;
-      --port &lt;PORT&gt;
-      --socket-path &lt;SOCKET_PATH&gt;
-      --runtime-type &lt;RUNTIME_TYPE&gt;
+      --host &lt;HOST&gt;                              
+      --port &lt;PORT&gt;                              
+      --socket-path &lt;SOCKET_PATH&gt;                
+      --runtime-type &lt;RUNTIME_TYPE&gt;              
       --ssh-method &lt;SSH_METHOD&gt;                  [possible values: native, tunnel]
-      --remote-socket-path &lt;REMOTE_SOCKET_PATH&gt;
-      --profile-id &lt;PROFILE_ID&gt;
-      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-docker-delete"><summary><code>s2s docker delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s docker delete &lt;ID&gt;
+      --remote-socket-path &lt;REMOTE_SOCKET_PATH&gt;  
+      --profile-id &lt;PROFILE_ID&gt;                  
+      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-docker-delete"><summary><code>s2s docker delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s docker delete &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-connect"><summary><code>s2s docker connect</code><span class="command-description">Open a connection</span></summary><pre><code>Usage: s2s docker connect [OPTIONS]
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-docker-connect"><summary><code>s2s docker connect</code><span class="command-description">Open connection</span></summary><pre><code>Open a saved Docker host without requiring the Docker CLI
+
+Usage: s2s docker connect &lt;ID&gt; [-- &lt;COMMAND&gt;...]
+
+Arguments:
+  &lt;ID&gt;          
+  [COMMAND]...  Execute one operation, e.g. -- ps --all. Omit for an interactive shell
 
 Options:
-      --label &lt;LABEL&gt;
-      --mode &lt;MODE&gt;                              [default: local] [possible values: local, ssh, tcp]
-      --host &lt;HOST&gt;
-      --port &lt;PORT&gt;
-      --socket-path &lt;SOCKET_PATH&gt;
-      --runtime-type &lt;RUNTIME_TYPE&gt;
-      --ssh-method &lt;SSH_METHOD&gt;                  [possible values: native, tunnel]
-      --remote-socket-path &lt;REMOTE_SOCKET_PATH&gt;
-      --profile-id &lt;PROFILE_ID&gt;
-      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
-  -h, --help                                     Print help</code></pre></details></section>
+  -h, --help  Print help</code></pre></details></section>
 <section class="reference-group" id="kubernetes"><h2>Kubernetes</h2><p>Manage saved Kubernetes hosts, contexts, kubeconfig inputs, and optional bastion SSH connection IDs.</p><details class="command" id="s2s-kubernetes"><summary><code>s2s kubernetes</code><span class="command-description">Command help</span></summary><pre><code>Manage saved Kubernetes hosts in the selected CLI profile
 
 Usage: s2s kubernetes &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
-  help    Print this message or the help of the given subcommand(s)
+  list     
+  get      
+  create   
+  update   
+  connect  Open a saved cluster without requiring kubectl
+  delete   
+  help     Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-list"><summary><code>s2s kubernetes list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s kubernetes list
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-list"><summary><code>s2s kubernetes list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s kubernetes list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-get"><summary><code>s2s kubernetes get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s kubernetes get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-get"><summary><code>s2s kubernetes get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s kubernetes get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-create"><summary><code>s2s kubernetes create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s kubernetes create [OPTIONS] --context &lt;CONTEXT&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-create"><summary><code>s2s kubernetes create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s kubernetes create [OPTIONS] --context &lt;CONTEXT&gt;
 
 Options:
-      --context &lt;CONTEXT&gt;
-      --label &lt;LABEL&gt;
-      --kubeconfig-path &lt;KUBECONFIG_PATH&gt;
-      --setup-command &lt;SETUP_COMMAND&gt;
-      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
-      --bastion-ssh-connection-id &lt;BASTION_SSH_CONNECTION_ID&gt;
-      --kubeconfig-yaml-file &lt;KUBECONFIG_YAML_FILE&gt;
-  -h, --help                                                   Print help</code></pre></details><details class="command" id="s2s-kubernetes-update"><summary><code>s2s kubernetes update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s kubernetes update [OPTIONS] --context &lt;CONTEXT&gt; &lt;ID&gt;
+      --context &lt;CONTEXT&gt;                                      
+      --label &lt;LABEL&gt;                                          
+      --kubeconfig-path &lt;KUBECONFIG_PATH&gt;                      
+      --setup-command &lt;SETUP_COMMAND&gt;                          
+      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;                
+      --bastion-ssh-connection-id &lt;BASTION_SSH_CONNECTION_ID&gt;  
+      --kubeconfig-yaml-file &lt;KUBECONFIG_YAML_FILE&gt;            
+  -h, --help                                                   Print help</code></pre></details><details class="command" id="s2s-kubernetes-update"><summary><code>s2s kubernetes update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s kubernetes update [OPTIONS] --context &lt;CONTEXT&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --context &lt;CONTEXT&gt;
-      --label &lt;LABEL&gt;
-      --kubeconfig-path &lt;KUBECONFIG_PATH&gt;
-      --setup-command &lt;SETUP_COMMAND&gt;
-      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;
-      --bastion-ssh-connection-id &lt;BASTION_SSH_CONNECTION_ID&gt;
-      --kubeconfig-yaml-file &lt;KUBECONFIG_YAML_FILE&gt;
-  -h, --help                                                   Print help</code></pre></details><details class="command" id="s2s-kubernetes-delete"><summary><code>s2s kubernetes delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s kubernetes delete [OPTIONS] &lt;ID&gt;
+      --context &lt;CONTEXT&gt;                                      
+      --label &lt;LABEL&gt;                                          
+      --kubeconfig-path &lt;KUBECONFIG_PATH&gt;                      
+      --setup-command &lt;SETUP_COMMAND&gt;                          
+      --connect-timeout-ms &lt;CONNECT_TIMEOUT_MS&gt;                
+      --bastion-ssh-connection-id &lt;BASTION_SSH_CONNECTION_ID&gt;  
+      --kubeconfig-yaml-file &lt;KUBECONFIG_YAML_FILE&gt;            
+  -h, --help                                                   Print help</code></pre></details><details class="command" id="s2s-kubernetes-connect"><summary><code>s2s kubernetes connect</code><span class="command-description">Open connection</span></summary><pre><code>Open a saved cluster without requiring kubectl
+
+Usage: s2s kubernetes connect &lt;ID&gt; [-- &lt;COMMAND&gt;...]
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;          
+  [COMMAND]...  
 
 Options:
-      --force
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-kubernetes-delete"><summary><code>s2s kubernetes delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s kubernetes delete [OPTIONS] &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --force  
   -h, --help   Print help</code></pre></details></section>
-<section class="reference-group" id="script"><h2>Scripts</h2><p>Store script bodies, edit them, and organize them into folders. This command group has no execute subcommand.</p><details class="command" id="s2s-script"><summary><code>s2s script</code><span class="command-description">Command help</span></summary><pre><code>Manage saved shell scripts for a profile
+<section class="reference-group" id="script"><h2>Scripts</h2><p>Store script bodies, edit them, and organize them into folders.</p><details class="command" id="s2s-script"><summary><code>s2s script</code><span class="command-description">Command help</span></summary><pre><code>Manage saved shell scripts for a profile
 
 Usage: s2s script [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  edit
-  delete
+  list    
+  get     
+  create  
+  edit    
+  delete  
   folder  Manage script folders
   help    Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-  -h, --help               Print help</code></pre></details><details class="command" id="s2s-script-list"><summary><code>s2s script list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s script list
+      --profile &lt;PROFILE&gt;  
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-script-list"><summary><code>s2s script list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s script list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-get"><summary><code>s2s script get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s script get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-get"><summary><code>s2s script get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s script get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-create"><summary><code>s2s script create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s script create [OPTIONS] --name &lt;NAME&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-create"><summary><code>s2s script create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s script create [OPTIONS] --name &lt;NAME&gt;
 
 Options:
-      --name &lt;NAME&gt;
+      --name &lt;NAME&gt;                  
       --content &lt;CONTENT&gt;            Script body. Use --content-file to load it from a file instead
       --content-file &lt;CONTENT_FILE&gt;  Path to a file containing the script body
-      --favorite
-      --folder-id &lt;FOLDER_ID&gt;
-      --dangerous
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-script-edit"><summary><code>s2s script edit</code><span class="command-description">Edit a record</span></summary><pre><code>Usage: s2s script edit [OPTIONS] &lt;ID&gt;
+      --favorite                     
+      --folder-id &lt;FOLDER_ID&gt;        
+      --dangerous                    
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-script-edit"><summary><code>s2s script edit</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s script edit [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --name &lt;NAME&gt;
+      --name &lt;NAME&gt;                  
       --content &lt;CONTENT&gt;            Replacement script body. Use --content-file to load it from a file
-      --content-file &lt;CONTENT_FILE&gt;
+      --content-file &lt;CONTENT_FILE&gt;  
       --favorite &lt;FAVORITE&gt;          [possible values: true, false]
-      --folder-id &lt;FOLDER_ID&gt;
+      --folder-id &lt;FOLDER_ID&gt;        
       --dangerous &lt;DANGEROUS&gt;        [possible values: true, false]
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-script-delete"><summary><code>s2s script delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s script delete [OPTIONS] &lt;ID&gt;
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-script-delete"><summary><code>s2s script delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s script delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details><details class="command" id="s2s-script-folder"><summary><code>s2s script folder</code><span class="command-description">Command help</span></summary><pre><code>Manage script folders
 
 Usage: s2s script folder &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  edit
-  delete
+  list          
+  get           
+  create        
+  edit          
+  delete        
   move-scripts  Move every script from one folder to another
   help          Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-list"><summary><code>s2s script folder list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s script folder list
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-list"><summary><code>s2s script folder list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s script folder list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-get"><summary><code>s2s script folder get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s script folder get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-get"><summary><code>s2s script folder get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s script folder get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-create"><summary><code>s2s script folder create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s script folder create --name &lt;NAME&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-script-folder-create"><summary><code>s2s script folder create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s script folder create --name &lt;NAME&gt;
 
 Options:
-      --name &lt;NAME&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-script-folder-edit"><summary><code>s2s script folder edit</code><span class="command-description">Edit a record</span></summary><pre><code>Usage: s2s script folder edit --name &lt;NAME&gt; &lt;ID&gt;
+      --name &lt;NAME&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-script-folder-edit"><summary><code>s2s script folder edit</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s script folder edit --name &lt;NAME&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --name &lt;NAME&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-script-folder-delete"><summary><code>s2s script folder delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s script folder delete [OPTIONS] &lt;ID&gt;
+      --name &lt;NAME&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-script-folder-delete"><summary><code>s2s script folder delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s script folder delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details><details class="command" id="s2s-script-folder-move-scripts"><summary><code>s2s script folder move-scripts</code><span class="command-description">Command help</span></summary><pre><code>Move every script from one folder to another
 
 Usage: s2s script folder move-scripts &lt;SOURCE_ID&gt; &lt;DESTINATION_ID&gt;
 
 Arguments:
-  &lt;SOURCE_ID&gt;
-  &lt;DESTINATION_ID&gt;
+  &lt;SOURCE_ID&gt;       
+  &lt;DESTINATION_ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details></section>
-<section class="reference-group" id="skill"><h2>Agent skill</h2><p>Find the installed agent skill or sync it to registered agent locations. Use s2s skill --path, list, or sync; calling s2s skill alone returns an error in this version.</p><details class="command" id="s2s-skill"><summary><code>s2s skill</code><span class="command-description">Command help</span></summary><pre><code>Print or sync the Swavan Studio agent skill
+<section class="reference-group" id="skill"><h2>Agent skill</h2><p>Find the installed agent skill or sync it to registered agent locations.</p><details class="command" id="s2s-skill"><summary><code>s2s skill</code><span class="command-description">Command help</span></summary><pre><code>Print or sync the Swavan Studio agent skill
 
 Usage: s2s skill [OPTIONS] [COMMAND]
 
@@ -701,12 +1361,12 @@ Commands:
 
 Options:
       --path  Print the installed path to the skill&#x27;s SKILL.md file
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-skill-list"><summary><code>s2s skill list</code><span class="command-description">List saved records</span></summary><pre><code>List registered agent skill locations
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-skill-list"><summary><code>s2s skill list</code><span class="command-description">List entries</span></summary><pre><code>List registered agent skill locations
 
 Usage: s2s skill list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-skill-sync"><summary><code>s2s skill sync</code><span class="command-description">Command help</span></summary><pre><code>Sync the current skill to registered agent locations
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-skill-sync"><summary><code>s2s skill sync</code><span class="command-description">Sync data</span></summary><pre><code>Sync the current skill to registered agent locations
 
 Usage: s2s skill sync [OPTIONS]
 
@@ -718,47 +1378,47 @@ Options:
 <section class="reference-group" id="snippet"><h2>Snippets</h2><p>Save command snippets and execute a snippet on selected saved SSH connections.</p><details class="command" id="s2s-snippet"><summary><code>s2s snippet</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s snippet [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  create
-  edit
-  delete
-  execute
+  list     
+  create   
+  edit     
+  delete   
+  execute  
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-snippet-list"><summary><code>s2s snippet list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s snippet list
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-snippet-list"><summary><code>s2s snippet list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s snippet list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-snippet-create"><summary><code>s2s snippet create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s snippet create [OPTIONS] --title &lt;TITLE&gt; --command &lt;COMMAND&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-snippet-create"><summary><code>s2s snippet create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s snippet create [OPTIONS] --title &lt;TITLE&gt; --command &lt;COMMAND&gt;
 
 Options:
-      --title &lt;TITLE&gt;
-      --command &lt;COMMAND&gt;
-      --tags &lt;TAGS&gt;
-      --category &lt;CATEGORY&gt;
-  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-snippet-edit"><summary><code>s2s snippet edit</code><span class="command-description">Edit a record</span></summary><pre><code>Usage: s2s snippet edit [OPTIONS] &lt;ID&gt;
+      --title &lt;TITLE&gt;        
+      --command &lt;COMMAND&gt;    
+      --tags &lt;TAGS&gt;          
+      --category &lt;CATEGORY&gt;  
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-snippet-edit"><summary><code>s2s snippet edit</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s snippet edit [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --title &lt;TITLE&gt;
-      --command &lt;COMMAND&gt;
-      --tags &lt;TAGS&gt;
-      --category &lt;CATEGORY&gt;
-  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-snippet-delete"><summary><code>s2s snippet delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s snippet delete [OPTIONS] &lt;ID&gt;
+      --title &lt;TITLE&gt;        
+      --command &lt;COMMAND&gt;    
+      --tags &lt;TAGS&gt;          
+      --category &lt;CATEGORY&gt;  
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-snippet-delete"><summary><code>s2s snippet delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s snippet delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-snippet-execute"><summary><code>s2s snippet execute</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s snippet execute [OPTIONS] &lt;ID&gt;
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-snippet-execute"><summary><code>s2s snippet execute</code><span class="command-description">Run command</span></summary><pre><code>Usage: s2s snippet execute [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
       --servers &lt;SERVERS&gt;...  Comma-separated saved SSH connection IDs
@@ -768,170 +1428,332 @@ Options:
 Usage: s2s memory [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  show
-  create
-  edit
-  delete
-  link
-  unlink
-  search
-  find
+  list         
+  show         
+  create       
+  edit         
+  delete       
+  link         
+  unlink       
+  search       
+  find         
   export-note  Export one note as Markdown, HTML, or PDF
   export       Export a workspace or folder subtree with Swavan metadata
   import       Import a Swavan Memory metadata file or compressed archive
-  folder
+  folder       
   help         Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-list"><summary><code>s2s memory list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s memory list [OPTIONS]
+      --profile &lt;PROFILE&gt;  
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-list"><summary><code>s2s memory list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s memory list [OPTIONS]
 
 Options:
-      --folder &lt;FOLDER&gt;
+      --folder &lt;FOLDER&gt;  
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-memory-show"><summary><code>s2s memory show</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s memory show &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-create"><summary><code>s2s memory create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s memory create [OPTIONS] --title &lt;TITLE&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-create"><summary><code>s2s memory create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s memory create [OPTIONS] --title &lt;TITLE&gt;
 
 Options:
-      --title &lt;TITLE&gt;
-      --content &lt;CONTENT&gt;
-      --from &lt;FROM&gt;
-      --folder &lt;FOLDER&gt;
-  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-edit"><summary><code>s2s memory edit</code><span class="command-description">Edit a record</span></summary><pre><code>Usage: s2s memory edit [OPTIONS] &lt;ID&gt;
+      --title &lt;TITLE&gt;      
+      --content &lt;CONTENT&gt;  
+      --from &lt;FROM&gt;        
+      --folder &lt;FOLDER&gt;    
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-edit"><summary><code>s2s memory edit</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s memory edit [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --title &lt;TITLE&gt;
-      --content &lt;CONTENT&gt;
-      --from &lt;FROM&gt;
-      --folder &lt;FOLDER&gt;
-      --root
-  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-delete"><summary><code>s2s memory delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s memory delete [OPTIONS] &lt;ID&gt;
+      --title &lt;TITLE&gt;      
+      --content &lt;CONTENT&gt;  
+      --from &lt;FROM&gt;        
+      --folder &lt;FOLDER&gt;    
+      --root               
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-memory-delete"><summary><code>s2s memory delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s memory delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details><details class="command" id="s2s-memory-link"><summary><code>s2s memory link</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s memory link &lt;ID&gt; &lt;LINKED_ID&gt;
 
 Arguments:
-  &lt;ID&gt;
-  &lt;LINKED_ID&gt;
+  &lt;ID&gt;         
+  &lt;LINKED_ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-unlink"><summary><code>s2s memory unlink</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s memory unlink &lt;ID&gt; &lt;LINKED_ID&gt;
 
 Arguments:
-  &lt;ID&gt;
-  &lt;LINKED_ID&gt;
+  &lt;ID&gt;         
+  &lt;LINKED_ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-search"><summary><code>s2s memory search</code><span class="command-description">Search notes</span></summary><pre><code>Usage: s2s memory search &lt;QUERY&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-search"><summary><code>s2s memory search</code><span class="command-description">Search entries</span></summary><pre><code>Usage: s2s memory search &lt;QUERY&gt;
 
 Arguments:
-  &lt;QUERY&gt;
+  &lt;QUERY&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-find"><summary><code>s2s memory find</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s memory find &lt;ID&gt; &lt;QUERY&gt;
 
 Arguments:
-  &lt;ID&gt;
-  &lt;QUERY&gt;
+  &lt;ID&gt;     
+  &lt;QUERY&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-export-note"><summary><code>s2s memory export-note</code><span class="command-description">Command help</span></summary><pre><code>Export one note as Markdown, HTML, or PDF
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-export-note"><summary><code>s2s memory export-note</code><span class="command-description">Export data</span></summary><pre><code>Export one note as Markdown, HTML, or PDF
 
 Usage: s2s memory export-note [OPTIONS] --output &lt;OUTPUT&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --output &lt;OUTPUT&gt;
+      --output &lt;OUTPUT&gt;  
       --format &lt;FORMAT&gt;  [default: markdown] [possible values: markdown, html, pdf]
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-memory-export"><summary><code>s2s memory export</code><span class="command-description">Export data</span></summary><pre><code>Export a workspace or folder subtree with Swavan metadata
 
 Usage: s2s memory export [OPTIONS] --output &lt;OUTPUT&gt;
 
 Options:
-      --output &lt;OUTPUT&gt;
-      --folder &lt;FOLDER&gt;
-      --compressed
+      --output &lt;OUTPUT&gt;  
+      --folder &lt;FOLDER&gt;  
+      --compressed       
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-memory-import"><summary><code>s2s memory import</code><span class="command-description">Import data</span></summary><pre><code>Import a Swavan Memory metadata file or compressed archive
 
 Usage: s2s memory import [OPTIONS] --input &lt;INPUT&gt;
 
 Options:
-      --input &lt;INPUT&gt;
-      --folder &lt;FOLDER&gt;
-      --replace
+      --input &lt;INPUT&gt;    
+      --folder &lt;FOLDER&gt;  
+      --replace          
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-memory-folder"><summary><code>s2s memory folder</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s memory folder &lt;COMMAND&gt;
 
 Commands:
-  list
-  create
-  rename
-  delete
+  list    
+  create  
+  rename  
+  delete  
   help    Print this message or the help of the given subcommand(s)
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-folder-list"><summary><code>s2s memory folder list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s memory folder list
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-folder-list"><summary><code>s2s memory folder list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s memory folder list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-folder-create"><summary><code>s2s memory folder create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s memory folder create [OPTIONS] --name &lt;NAME&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-memory-folder-create"><summary><code>s2s memory folder create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s memory folder create [OPTIONS] --name &lt;NAME&gt;
 
 Options:
-      --name &lt;NAME&gt;
-      --parent &lt;PARENT&gt;
+      --name &lt;NAME&gt;      
+      --parent &lt;PARENT&gt;  
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-memory-folder-rename"><summary><code>s2s memory folder rename</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s memory folder rename --name &lt;NAME&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --name &lt;NAME&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-memory-folder-delete"><summary><code>s2s memory folder delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s memory folder delete [OPTIONS] &lt;ID&gt;
+      --name &lt;NAME&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-memory-folder-delete"><summary><code>s2s memory folder delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s memory folder delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details></section>
-<section class="reference-group" id="secret"><h2>Secrets</h2><p>Manage encrypted profile secrets and attach them to SSH, Docker, or Kubernetes targets. Secret export writes decrypted JSON; environment prints secret values.</p><details class="command" id="s2s-secret"><summary><code>s2s secret</code><span class="command-description">Command help</span></summary><pre><code>Manage encrypted profile secrets and connection attachments
+<section class="reference-group" id="job"><h2>Scheduled jobs</h2><p>Create, inspect, enable, disable, validate cron schedules, and run scheduled jobs for a profile (experimental Job Runner).</p><details class="command" id="s2s-job"><summary><code>s2s job</code><span class="command-description">Command help</span></summary><pre><code>Manage scheduled jobs (experimental Job Runner)
+
+Usage: s2s job [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  list              List jobs for the profile
+  create            Create a scheduled job
+  create-from-file  Create a job from a complete InputJob JSON file, including notification templates
+  update            Replace job configuration using a complete InputJob JSON file
+  show              Show one job
+  delete            Delete a job and its run history
+  enable            Enable a job&#x27;s schedule
+  disable           Disable a job&#x27;s schedule
+  run               Run a job immediately, ignoring its schedule
+  runs              List run history for a job
+  outputs           List reusable result rows for this job as JSON
+  validate-cron     Check whether a cron expression is valid
+  help              Print this message or the help of the given subcommand(s)
+
+Options:
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-job-list"><summary><code>s2s job list</code><span class="command-description">List entries</span></summary><pre><code>List jobs for the profile
+
+Usage: s2s job list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-create"><summary><code>s2s job create</code><span class="command-description">Create entry</span></summary><pre><code>Create a scheduled job
+
+Usage: s2s job create [OPTIONS] --name &lt;NAME&gt; --source &lt;SOURCE&gt; --cron &lt;CRON&gt;
+
+Options:
+      --source-target &lt;SOURCE_TARGET&gt;
+          Additional typed source as JSON: {&quot;sourceKind&quot;:&quot;local&quot;,&quot;sourceRef&quot;:null,&quot;payloads&quot;:[]}. Repeat to mix SSH, database, container, local, and telemetry sources
+      --target &lt;TARGET&gt;
+          Additional source references; repeat for each saved host/connection
+      --extra-script-id &lt;EXTRA_SCRIPT_ID&gt;
+          Additional saved scripts, executed after the primary payload; repeatable
+      --extra-snippet-id &lt;EXTRA_SNIPPET_ID&gt;
+          Additional saved snippets, executed after the scripts; repeatable
+      --log-output
+          Include scrubbed execution output in application logs
+      --store-output
+          Persist individual target/payload results in job_outputs
+      --disabled
+          Create a manual-only job, with its schedule disabled
+      --name &lt;NAME&gt;
+          
+      --source &lt;SOURCE&gt;
+          [possible values: local, ssh, database, docker, kubernetes, logsMetrics]
+      --source-ref &lt;SOURCE_REF&gt;
+          
+      --host &lt;HOST&gt;
+          Saved Docker or Kubernetes host ID
+      --container &lt;CONTAINER&gt;
+          Docker container, or optional Kubernetes container within the pod
+      --namespace &lt;NAMESPACE&gt;
+          
+      --pod &lt;POD&gt;
+          
+      --snippet-id &lt;SNIPPET_ID&gt;
+          Run the saved snippet with this ID
+      --script-id &lt;SCRIPT_ID&gt;
+          Saved script ID
+      --script &lt;SCRIPT&gt;
+          Inline shell script or SQL query to run
+      --cron &lt;CRON&gt;
+          Cron schedule (5, 6, or 7 fields)
+      --secret &lt;SECRET&gt;
+          Name of an environment-type secret to expose to the run; repeatable
+      --notify-before
+          Notify when the run starts
+      --notify-after
+          Notify when the run finishes
+      --notify-channel &lt;NOTIFY_CHANNEL&gt;
+          Notification channel; repeatable. `email` requires --email-secret [possible values: system, in-app, email]
+      --email-secret &lt;EMAIL_SECRET&gt;
+          Name of the config-type secret holding SMTP settings (for `email`)
+      --notify-text &lt;NOTIFY_TEXT&gt;
+          Static notification body; defaults to truncated run output
+  -h, --help
+          Print help</code></pre></details><details class="command" id="s2s-job-create-from-file"><summary><code>s2s job create-from-file</code><span class="command-description">Create entry</span></summary><pre><code>Create a job from a complete InputJob JSON file, including notification templates
+
+Usage: s2s job create-from-file --file &lt;FILE&gt;
+
+Options:
+      --file &lt;FILE&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-job-update"><summary><code>s2s job update</code><span class="command-description">Update entry</span></summary><pre><code>Replace job configuration using a complete InputJob JSON file
+
+Usage: s2s job update --file &lt;FILE&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --file &lt;FILE&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-job-show"><summary><code>s2s job show</code><span class="command-description">Inspect saved data</span></summary><pre><code>Show one job
+
+Usage: s2s job show &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-delete"><summary><code>s2s job delete</code><span class="command-description">Delete entry</span></summary><pre><code>Delete a job and its run history
+
+Usage: s2s job delete [OPTIONS] &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-job-enable"><summary><code>s2s job enable</code><span class="command-description">Enable feature</span></summary><pre><code>Enable a job&#x27;s schedule
+
+Usage: s2s job enable &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-disable"><summary><code>s2s job disable</code><span class="command-description">Disable feature</span></summary><pre><code>Disable a job&#x27;s schedule
+
+Usage: s2s job disable &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-run"><summary><code>s2s job run</code><span class="command-description">Run command</span></summary><pre><code>Run a job immediately, ignoring its schedule
+
+Usage: s2s job run &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-runs"><summary><code>s2s job runs</code><span class="command-description">List entries</span></summary><pre><code>List run history for a job
+
+Usage: s2s job runs &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-outputs"><summary><code>s2s job outputs</code><span class="command-description">List entries</span></summary><pre><code>List reusable result rows for this job as JSON
+
+Usage: s2s job outputs &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-job-validate-cron"><summary><code>s2s job validate-cron</code><span class="command-description">Validate input</span></summary><pre><code>Check whether a cron expression is valid
+
+Usage: s2s job validate-cron &lt;EXPRESSION&gt;
+
+Arguments:
+  &lt;EXPRESSION&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details></section>
+<section class="reference-group" id="secret"><h2>Secrets</h2><p>Manage encrypted profile secrets and attach them to SSH, Docker, or Kubernetes targets.</p><details class="command" id="s2s-secret"><summary><code>s2s secret</code><span class="command-description">Command help</span></summary><pre><code>Manage encrypted profile secrets and connection attachments
 
 Usage: s2s secret [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
+  list         
+  get          
   export       Export a decrypted managed secret to a portable JSON file
   environment  Print environment values as dotenv or shell assignments
   put          Create or update from JSON containing name, type, values, and optional metadata
-  delete
-  attach
-  detach
-  attachments
+  delete       
+  attach       
+  detach       
+  attachments  
   help         Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-secret-list"><summary><code>s2s secret list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s secret list
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-secret-list"><summary><code>s2s secret list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s secret list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-secret-get"><summary><code>s2s secret get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s secret get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-secret-get"><summary><code>s2s secret get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s secret get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-secret-export"><summary><code>s2s secret export</code><span class="command-description">Export data</span></summary><pre><code>Export a decrypted managed secret to a portable JSON file
@@ -939,16 +1761,16 @@ Options:
 Usage: s2s secret export --output &lt;OUTPUT&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --output &lt;OUTPUT&gt;
+      --output &lt;OUTPUT&gt;  
   -h, --help             Print help</code></pre></details><details class="command" id="s2s-secret-environment"><summary><code>s2s secret environment</code><span class="command-description">Command help</span></summary><pre><code>Print environment values as dotenv or shell assignments
 
 Usage: s2s secret environment [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
       --format &lt;FORMAT&gt;  [default: dotenv] [possible values: dotenv, shell]
@@ -957,165 +1779,758 @@ Options:
 Usage: s2s secret put --json &lt;JSON&gt;
 
 Options:
-      --json &lt;JSON&gt;
-  -h, --help         Print help</code></pre></details><details class="command" id="s2s-secret-delete"><summary><code>s2s secret delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s secret delete [OPTIONS] &lt;ID&gt;
+      --json &lt;JSON&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-secret-delete"><summary><code>s2s secret delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s secret delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
+      --force  
   -h, --help   Print help</code></pre></details><details class="command" id="s2s-secret-attach"><summary><code>s2s secret attach</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s secret attach [OPTIONS] --target-kind &lt;TARGET_KIND&gt; --target-id &lt;TARGET_ID&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
       --target-kind &lt;TARGET_KIND&gt;      [possible values: ssh, docker, kubernetes]
-      --target-id &lt;TARGET_ID&gt;
+      --target-id &lt;TARGET_ID&gt;          
       --mount &lt;FILE_NAME=REMOTE_PATH&gt;  File destination as FILE_NAME=REMOTE_PATH. Repeat for multi-file secrets
   -h, --help                           Print help</code></pre></details><details class="command" id="s2s-secret-detach"><summary><code>s2s secret detach</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s secret detach --target-kind &lt;TARGET_KIND&gt; --target-id &lt;TARGET_ID&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
       --target-kind &lt;TARGET_KIND&gt;  [possible values: ssh, docker, kubernetes]
-      --target-id &lt;TARGET_ID&gt;
+      --target-id &lt;TARGET_ID&gt;      
   -h, --help                       Print help</code></pre></details><details class="command" id="s2s-secret-attachments"><summary><code>s2s secret attachments</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s secret attachments --target-kind &lt;TARGET_KIND&gt; --target-id &lt;TARGET_ID&gt;
 
 Options:
       --target-kind &lt;TARGET_KIND&gt;  [possible values: ssh, docker, kubernetes]
-      --target-id &lt;TARGET_ID&gt;
+      --target-id &lt;TARGET_ID&gt;      
   -h, --help                       Print help</code></pre></details></section>
-<section class="reference-group" id="rdp"><h2>RDP</h2><p>Manage saved RDP connections and open them. Create and update accept JSON plus an optional password environment variable.</p><details class="command" id="s2s-rdp"><summary><code>s2s rdp</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s rdp [OPTIONS] &lt;COMMAND&gt;
+<section class="reference-group" id="rdp"><h2>RDP</h2><p>Manage saved RDP connections and open them.</p><details class="command" id="s2s-rdp"><summary><code>s2s rdp</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s rdp [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
-  purge
-  connect
-  status
+  list     
+  get      
+  create   
+  update   
+  delete   
+  purge    
+  connect  
+  status   
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-rdp-list"><summary><code>s2s rdp list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s rdp list
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-rdp-list"><summary><code>s2s rdp list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s rdp list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-rdp-get"><summary><code>s2s rdp get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s rdp get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-rdp-get"><summary><code>s2s rdp get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s rdp get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-rdp-create"><summary><code>s2s rdp create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s rdp create [OPTIONS] --json &lt;JSON&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-rdp-create"><summary><code>s2s rdp create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s rdp create [OPTIONS] --json &lt;JSON&gt;
 
 Options:
-      --json &lt;JSON&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-rdp-update"><summary><code>s2s rdp update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s rdp update [OPTIONS] --json &lt;JSON&gt; &lt;ID&gt;
+      --json &lt;JSON&gt;                  
+      --password-env &lt;PASSWORD_ENV&gt;  
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-rdp-update"><summary><code>s2s rdp update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s rdp update [OPTIONS] --json &lt;JSON&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --json &lt;JSON&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-rdp-delete"><summary><code>s2s rdp delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s rdp delete [OPTIONS] &lt;ID&gt;
+      --json &lt;JSON&gt;                  
+      --password-env &lt;PASSWORD_ENV&gt;  
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-rdp-delete"><summary><code>s2s rdp delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s rdp delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-rdp-purge"><summary><code>s2s rdp purge</code><span class="command-description">Remove all records</span></summary><pre><code>Usage: s2s rdp purge [OPTIONS]
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-rdp-purge"><summary><code>s2s rdp purge</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s rdp purge [OPTIONS]
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-rdp-connect"><summary><code>s2s rdp connect</code><span class="command-description">Open a connection</span></summary><pre><code>Usage: s2s rdp connect [OPTIONS] &lt;ID&gt;
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-rdp-connect"><summary><code>s2s rdp connect</code><span class="command-description">Open connection</span></summary><pre><code>Usage: s2s rdp connect [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --fullscreen
-      --test
+      --fullscreen  
+      --test        
   -h, --help        Print help</code></pre></details><details class="command" id="s2s-rdp-status"><summary><code>s2s rdp status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s rdp status &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details></section>
-<section class="reference-group" id="database"><h2>Databases</h2><p>Manage saved database connections and open them. Create and update accept JSON plus an optional password environment variable.</p><details class="command" id="s2s-database"><summary><code>s2s database</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s database [OPTIONS] &lt;COMMAND&gt;
+<section class="reference-group" id="database"><h2>Databases</h2><p>Manage saved database connections and open them.</p><details class="command" id="s2s-database"><summary><code>s2s database</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s database [OPTIONS] &lt;COMMAND&gt;
 
 Commands:
-  list
-  get
-  create
-  update
-  delete
-  purge
-  connect
-  status
+  list     
+  get      
+  create   
+  update   
+  delete   
+  purge    
+  connect  
+  status   
   help     Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
-  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-database-list"><summary><code>s2s database list</code><span class="command-description">List saved records</span></summary><pre><code>Usage: s2s database list
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-database-list"><summary><code>s2s database list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s database list
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-get"><summary><code>s2s database get</code><span class="command-description">Inspect a record</span></summary><pre><code>Usage: s2s database get &lt;ID&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-get"><summary><code>s2s database get</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s database get &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-create"><summary><code>s2s database create</code><span class="command-description">Create a record</span></summary><pre><code>Usage: s2s database create [OPTIONS] --json &lt;JSON&gt;
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-create"><summary><code>s2s database create</code><span class="command-description">Create entry</span></summary><pre><code>Usage: s2s database create [OPTIONS] --json &lt;JSON&gt;
 
 Options:
-      --json &lt;JSON&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-database-update"><summary><code>s2s database update</code><span class="command-description">Update a record</span></summary><pre><code>Usage: s2s database update [OPTIONS] --json &lt;JSON&gt; &lt;ID&gt;
+      --json &lt;JSON&gt;                  
+      --password-env &lt;PASSWORD_ENV&gt;  
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-database-update"><summary><code>s2s database update</code><span class="command-description">Update entry</span></summary><pre><code>Usage: s2s database update [OPTIONS] --json &lt;JSON&gt; &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --json &lt;JSON&gt;
-      --password-env &lt;PASSWORD_ENV&gt;
-  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-database-delete"><summary><code>s2s database delete</code><span class="command-description">Delete a record</span></summary><pre><code>Usage: s2s database delete [OPTIONS] &lt;ID&gt;
+      --json &lt;JSON&gt;                  
+      --password-env &lt;PASSWORD_ENV&gt;  
+  -h, --help                         Print help</code></pre></details><details class="command" id="s2s-database-delete"><summary><code>s2s database delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s database delete [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-database-purge"><summary><code>s2s database purge</code><span class="command-description">Remove all records</span></summary><pre><code>Usage: s2s database purge [OPTIONS]
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-database-purge"><summary><code>s2s database purge</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s database purge [OPTIONS]
 
 Options:
-      --force
-  -h, --help   Print help</code></pre></details><details class="command" id="s2s-database-connect"><summary><code>s2s database connect</code><span class="command-description">Open a connection</span></summary><pre><code>Usage: s2s database connect [OPTIONS] &lt;ID&gt;
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-database-connect"><summary><code>s2s database connect</code><span class="command-description">Open connection</span></summary><pre><code>Usage: s2s database connect [OPTIONS] &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
-      --fullscreen
-      --test
-  -h, --help        Print help</code></pre></details><details class="command" id="s2s-database-status"><summary><code>s2s database status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s database status &lt;ID&gt;
+  -c, --command &lt;COMMAND&gt;  Execute SQL once instead of opening the interactive SQL shell
+      --test               
+  -h, --help               Print help</code></pre></details><details class="command" id="s2s-database-status"><summary><code>s2s database status</code><span class="command-description">Check status</span></summary><pre><code>Usage: s2s database status &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details></section>
+<section class="reference-group" id="database-plugin"><h2>Database plugins</h2><p>Install, manage, query, and run sessions for separately packaged database backends.</p><details class="command" id="s2s-database-plugin"><summary><code>s2s database-plugin</code><span class="command-description">Command help</span></summary><pre><code>Install and use separately packaged database backends
+
+Usage: s2s database-plugin [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  list            
+  refresh         
+  import-catalog  
+  install         
+  import          
+  enable          
+  disable         
+  uninstall       
+  describe        
+  connections     
+  save            
+  delete          
+  query           
+  session         Exchange host requests as NDJSON on stdin/stdout in one owned client session
+  help            Print this message or the help of the given subcommand(s)
+
+Options:
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-database-plugin-list"><summary><code>s2s database-plugin list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s database-plugin list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-plugin-refresh"><summary><code>s2s database-plugin refresh</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s database-plugin refresh
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-plugin-import-catalog"><summary><code>s2s database-plugin import-catalog</code><span class="command-description">Import data</span></summary><pre><code>Usage: s2s database-plugin import-catalog --catalog &lt;CATALOG&gt; --signature &lt;SIGNATURE&gt;
+
+Options:
+      --catalog &lt;CATALOG&gt;      
+      --signature &lt;SIGNATURE&gt;  
+  -h, --help                   Print help</code></pre></details><details class="command" id="s2s-database-plugin-install"><summary><code>s2s database-plugin install</code><span class="command-description">Install package</span></summary><pre><code>Usage: s2s database-plugin install --digest &lt;DIGEST&gt; &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+      --digest &lt;DIGEST&gt;  
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-database-plugin-import"><summary><code>s2s database-plugin import</code><span class="command-description">Import data</span></summary><pre><code>Usage: s2s database-plugin import --digest &lt;DIGEST&gt; --archive &lt;ARCHIVE&gt; --signature &lt;SIGNATURE&gt; &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+      --digest &lt;DIGEST&gt;        
+      --archive &lt;ARCHIVE&gt;      
+      --signature &lt;SIGNATURE&gt;  
+  -h, --help                   Print help</code></pre></details><details class="command" id="s2s-database-plugin-enable"><summary><code>s2s database-plugin enable</code><span class="command-description">Enable feature</span></summary><pre><code>Usage: s2s database-plugin enable [OPTIONS] --digest &lt;DIGEST&gt; &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+      --digest &lt;DIGEST&gt;  
+      --grant &lt;GRANT&gt;    
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-database-plugin-disable"><summary><code>s2s database-plugin disable</code><span class="command-description">Disable feature</span></summary><pre><code>Usage: s2s database-plugin disable &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-plugin-uninstall"><summary><code>s2s database-plugin uninstall</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s database-plugin uninstall [OPTIONS] &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+      --force  
+  -h, --help   Print help</code></pre></details><details class="command" id="s2s-database-plugin-describe"><summary><code>s2s database-plugin describe</code><span class="command-description">Inspect saved data</span></summary><pre><code>Usage: s2s database-plugin describe &lt;PLUGIN&gt;
+
+Arguments:
+  &lt;PLUGIN&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-plugin-connections"><summary><code>s2s database-plugin connections</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s database-plugin connections
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-database-plugin-save"><summary><code>s2s database-plugin save</code><span class="command-description">Save entry</span></summary><pre><code>Usage: s2s database-plugin save [OPTIONS] --json &lt;JSON&gt;
+
+Options:
+      --json &lt;JSON&gt;              
+      --credential &lt;CREDENTIAL&gt;  slot=ENV_VARIABLE; secret values never appear in arguments
+  -h, --help                     Print help</code></pre></details><details class="command" id="s2s-database-plugin-delete"><summary><code>s2s database-plugin delete</code><span class="command-description">Delete entry</span></summary><pre><code>Usage: s2s database-plugin delete [OPTIONS] --revision &lt;REVISION&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --revision &lt;REVISION&gt;  
+      --force                
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-database-plugin-query"><summary><code>s2s database-plugin query</code><span class="command-description">Run query</span></summary><pre><code>Usage: s2s database-plugin query --language &lt;LANGUAGE&gt; --file &lt;FILE&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --language &lt;LANGUAGE&gt;  
+      --file &lt;FILE&gt;          
+  -h, --help                 Print help</code></pre></details><details class="command" id="s2s-database-plugin-session"><summary><code>s2s database-plugin session</code><span class="command-description">Command help</span></summary><pre><code>Exchange host requests as NDJSON on stdin/stdout in one owned client session
+
+Usage: s2s database-plugin session
+
+Options:
+  -h, --help  Print help</code></pre></details></section>
+<section class="reference-group" id="speech"><h2>Speech models</h2><p>List, download, verify checksums, and remove speech models.</p><details class="command" id="s2s-speech"><summary><code>s2s speech</code><span class="command-description">Command help</span></summary><pre><code>Install, check and remove the downloaded speech models
+
+Usage: s2s speech &lt;COMMAND&gt;
+
+Commands:
+  models     List the speech models this build can install, and their state
+  install    Download and verify a model. Ctrl+C stops it; running it again resumes
+  verify     Re-check an installed model against its pinned checksums
+  uninstall  Remove an installed model and reclaim its space
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-speech-models"><summary><code>s2s speech models</code><span class="command-description">List entries</span></summary><pre><code>List the speech models this build can install, and their state
+
+Usage: s2s speech models
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-speech-install"><summary><code>s2s speech install</code><span class="command-description">Install package</span></summary><pre><code>Download and verify a model. Ctrl+C stops it; running it again resumes
+
+Usage: s2s speech install &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-speech-verify"><summary><code>s2s speech verify</code><span class="command-description">Verify data</span></summary><pre><code>Re-check an installed model against its pinned checksums
+
+Usage: s2s speech verify &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-speech-uninstall"><summary><code>s2s speech uninstall</code><span class="command-description">Delete entry</span></summary><pre><code>Remove an installed model and reclaim its space
+
+Usage: s2s speech uninstall [OPTIONS] &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --force  
+  -h, --help   Print help</code></pre></details></section>
+<section class="reference-group" id="storage"><h2>Storage</h2><p>Inspect storage providers, authorize storage credentials, manage File Explorer storage connections, and transfer entries or objects.</p><details class="command" id="s2s-storage"><summary><code>s2s storage</code><span class="command-description">Command help</span></summary><pre><code>Inspect storage providers and manage File Explorer storage connections
+
+Usage: s2s storage [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  auth         Authorize through a live browser/stdin flow, or remove saved credentials
+  plans        Preview or execute bounded host recursive operations
+  plugins      Manage curated storage packages. REQUEST is a host package action JSON
+  jobs         Inspect or cancel durable host transfer jobs
+  providers    Inspect registered storage providers
+  connections  Manage profile-scoped storage connections
+  entries      Browse and mutate entries on a storage connection
+  objects      Download and upload objects on a storage connection
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
+  -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-storage-auth"><summary><code>s2s storage auth</code><span class="command-description">Command help</span></summary><pre><code>Authorize through a live browser/stdin flow, or remove saved credentials
+
+Usage: s2s storage auth &lt;COMMAND&gt;
+
+Commands:
+  begin   Keep this process alive; stdin accepts status, cancel, or the callback URL
+  logout  
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-auth-begin"><summary><code>s2s storage auth begin</code><span class="command-description">Command help</span></summary><pre><code>Keep this process alive; stdin accepts status, cancel, or the callback URL
+
+Usage: s2s storage auth begin [OPTIONS] --callback-stdin &lt;CONNECTION&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+
+Options:
+      --callback-stdin  Read the callback securely from stdin, never from command arguments
+      --open-browser    Explicitly open the authorization URL in the system browser
+  -h, --help            Print help</code></pre></details><details class="command" id="s2s-storage-auth-logout"><summary><code>s2s storage auth logout</code><span class="command-description">Command help</span></summary><pre><code>Usage: s2s storage auth logout &lt;CONNECTION&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-plans"><summary><code>s2s storage plans</code><span class="command-description">Command help</span></summary><pre><code>Preview or execute bounded host recursive operations
+
+Usage: s2s storage plans &lt;COMMAND&gt;
+
+Commands:
+  list     
+  cancel   
+  preview  Inspect a new snapshot. Its executable authority remains in this process only
+  execute  Preview again and explicitly confirm that fresh snapshot in this invocation
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-plans-list"><summary><code>s2s storage plans list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s storage plans list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-plans-cancel"><summary><code>s2s storage plans cancel</code><span class="command-description">Cancel run</span></summary><pre><code>Usage: s2s storage plans cancel &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-plans-preview"><summary><code>s2s storage plans preview</code><span class="command-description">Command help</span></summary><pre><code>Inspect a new snapshot. Its executable authority remains in this process only
+
+Usage: s2s storage plans preview [OPTIONS] &lt;KIND&gt; &lt;SOURCE_CONNECTION&gt; &lt;SOURCE_ITEM&gt; &lt;SOURCE_LOCATOR&gt;
+
+Arguments:
+  &lt;KIND&gt;               [possible values: copy, move, delete]
+  &lt;SOURCE_CONNECTION&gt;  
+  &lt;SOURCE_ITEM&gt;        
+  &lt;SOURCE_LOCATOR&gt;     
+
+Options:
+      --destination-connection &lt;DESTINATION_CONNECTION&gt;  
+      --destination-item &lt;DESTINATION_ITEM&gt;              [default: &quot;&quot;]
+      --destination-locator &lt;DESTINATION_LOCATOR&gt;        
+      --destination-name &lt;DESTINATION_NAME&gt;              
+  -h, --help                                             Print help</code></pre></details><details class="command" id="s2s-storage-plans-execute"><summary><code>s2s storage plans execute</code><span class="command-description">Run command</span></summary><pre><code>Preview again and explicitly confirm that fresh snapshot in this invocation
+
+Usage: s2s storage plans execute [OPTIONS] --yes &lt;KIND&gt; &lt;SOURCE_CONNECTION&gt; &lt;SOURCE_ITEM&gt; &lt;SOURCE_LOCATOR&gt;
+
+Arguments:
+  &lt;KIND&gt;               [possible values: copy, move, delete]
+  &lt;SOURCE_CONNECTION&gt;  
+  &lt;SOURCE_ITEM&gt;        
+  &lt;SOURCE_LOCATOR&gt;     
+
+Options:
+      --destination-connection &lt;DESTINATION_CONNECTION&gt;  
+      --destination-item &lt;DESTINATION_ITEM&gt;              [default: &quot;&quot;]
+      --destination-locator &lt;DESTINATION_LOCATOR&gt;        
+      --destination-name &lt;DESTINATION_NAME&gt;              
+      --yes                                              
+  -h, --help                                             Print help</code></pre></details><details class="command" id="s2s-storage-plugins"><summary><code>s2s storage plugins</code><span class="command-description">Command help</span></summary><pre><code>Manage curated storage packages. REQUEST is a host package action JSON
+
+Usage: s2s storage plugins &lt;REQUEST&gt;
+
+Arguments:
+  &lt;REQUEST&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-jobs"><summary><code>s2s storage jobs</code><span class="command-description">Command help</span></summary><pre><code>Inspect or cancel durable host transfer jobs
+
+Usage: s2s storage jobs &lt;COMMAND&gt;
+
+Commands:
+  list    
+  cancel  
+  copy    Stream one file through separately authorized source and destination
+  move    Verify one destination file before conditionally deleting its source
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-jobs-list"><summary><code>s2s storage jobs list</code><span class="command-description">List entries</span></summary><pre><code>Usage: s2s storage jobs list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-jobs-cancel"><summary><code>s2s storage jobs cancel</code><span class="command-description">Cancel run</span></summary><pre><code>Usage: s2s storage jobs cancel &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-jobs-copy"><summary><code>s2s storage jobs copy</code><span class="command-description">Command help</span></summary><pre><code>Stream one file through separately authorized source and destination
+
+Usage: s2s storage jobs copy [OPTIONS] &lt;SOURCE_CONNECTION&gt; &lt;SOURCE_ITEM&gt; &lt;SOURCE_LOCATOR&gt; &lt;DESTINATION_CONNECTION&gt; &lt;DESTINATION_ITEM&gt; &lt;DESTINATION_LOCATOR&gt;
+
+Arguments:
+  &lt;SOURCE_CONNECTION&gt;
+          
+
+  &lt;SOURCE_ITEM&gt;
+          
+
+  &lt;SOURCE_LOCATOR&gt;
+          
+
+  &lt;DESTINATION_CONNECTION&gt;
+          
+
+  &lt;DESTINATION_ITEM&gt;
+          
+
+  &lt;DESTINATION_LOCATOR&gt;
+          
+
+Options:
+      --overwrite &lt;OVERWRITE&gt;
+          Possible values:
+          - fail:      Fail with a conflict error when the target exists
+          - replace:   Atomically replace the existing object
+          - keep-both: Keep the existing object and store under a derived sibling name
+          
+          [default: fail]
+
+      --yes
+          
+
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details><details class="command" id="s2s-storage-jobs-move"><summary><code>s2s storage jobs move</code><span class="command-description">Command help</span></summary><pre><code>Verify one destination file before conditionally deleting its source
+
+Usage: s2s storage jobs move [OPTIONS] &lt;SOURCE_CONNECTION&gt; &lt;SOURCE_ITEM&gt; &lt;SOURCE_LOCATOR&gt; &lt;DESTINATION_CONNECTION&gt; &lt;DESTINATION_ITEM&gt; &lt;DESTINATION_LOCATOR&gt;
+
+Arguments:
+  &lt;SOURCE_CONNECTION&gt;
+          
+
+  &lt;SOURCE_ITEM&gt;
+          
+
+  &lt;SOURCE_LOCATOR&gt;
+          
+
+  &lt;DESTINATION_CONNECTION&gt;
+          
+
+  &lt;DESTINATION_ITEM&gt;
+          
+
+  &lt;DESTINATION_LOCATOR&gt;
+          
+
+Options:
+      --overwrite &lt;OVERWRITE&gt;
+          Possible values:
+          - fail:      Fail with a conflict error when the target exists
+          - replace:   Atomically replace the existing object
+          - keep-both: Keep the existing object and store under a derived sibling name
+          
+          [default: fail]
+
+      --yes
+          
+
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details><details class="command" id="s2s-storage-providers"><summary><code>s2s storage providers</code><span class="command-description">List entries</span></summary><pre><code>Inspect registered storage providers
+
+Usage: s2s storage providers &lt;COMMAND&gt;
+
+Commands:
+  list      List all registered providers with their descriptors
+  describe  Show the full descriptor of one provider
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-providers-list"><summary><code>s2s storage providers list</code><span class="command-description">List entries</span></summary><pre><code>List all registered providers with their descriptors
+
+Usage: s2s storage providers list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-providers-describe"><summary><code>s2s storage providers describe</code><span class="command-description">Inspect saved data</span></summary><pre><code>Show the full descriptor of one provider
+
+Usage: s2s storage providers describe &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections"><summary><code>s2s storage connections</code><span class="command-description">List entries</span></summary><pre><code>Manage profile-scoped storage connections
+
+Usage: s2s storage connections &lt;COMMAND&gt;
+
+Commands:
+  list        List storage connections for the selected profile
+  show        Show one storage connection (credentials redacted)
+  test        Explicitly test connectivity for one connection
+  remove      Remove a connection and its vault credentials
+  duplicate   Duplicate portable metadata without copying credentials
+  disconnect  Stop local operations and cancel this connection&#x27;s staged uploads
+  reconnect   Test connectivity and re-enable local operations
+  edit        Edit non-secret metadata. Repeated settings/root selectors merge by key
+  add         Add a storage connection
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-list"><summary><code>s2s storage connections list</code><span class="command-description">List entries</span></summary><pre><code>List storage connections for the selected profile
+
+Usage: s2s storage connections list
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-show"><summary><code>s2s storage connections show</code><span class="command-description">Inspect saved data</span></summary><pre><code>Show one storage connection (credentials redacted)
+
+Usage: s2s storage connections show &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-test"><summary><code>s2s storage connections test</code><span class="command-description">Test connection</span></summary><pre><code>Explicitly test connectivity for one connection
+
+Usage: s2s storage connections test &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-remove"><summary><code>s2s storage connections remove</code><span class="command-description">Delete entry</span></summary><pre><code>Remove a connection and its vault credentials
+
+Usage: s2s storage connections remove &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-duplicate"><summary><code>s2s storage connections duplicate</code><span class="command-description">Command help</span></summary><pre><code>Duplicate portable metadata without copying credentials
+
+Usage: s2s storage connections duplicate --name &lt;NAME&gt; &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --name &lt;NAME&gt;  
+  -h, --help         Print help</code></pre></details><details class="command" id="s2s-storage-connections-disconnect"><summary><code>s2s storage connections disconnect</code><span class="command-description">Command help</span></summary><pre><code>Stop local operations and cancel this connection&#x27;s staged uploads
+
+Usage: s2s storage connections disconnect &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-reconnect"><summary><code>s2s storage connections reconnect</code><span class="command-description">Command help</span></summary><pre><code>Test connectivity and re-enable local operations
+
+Usage: s2s storage connections reconnect &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-connections-edit"><summary><code>s2s storage connections edit</code><span class="command-description">Update entry</span></summary><pre><code>Edit non-secret metadata. Repeated settings/root selectors merge by key
+
+Usage: s2s storage connections edit [OPTIONS] &lt;ID&gt;
+
+Arguments:
+  &lt;ID&gt;  
+
+Options:
+      --name &lt;NAME&gt;                     
+      --auth-method &lt;AUTH_METHOD&gt;       
+      --setting &lt;SETTINGS&gt;              
+      --root-selector &lt;ROOT_SELECTORS&gt;  
+      --read-only &lt;READ_ONLY&gt;           Set true for read-only, false to permit supported writes [possible values: true, false]
+  -h, --help                            Print help</code></pre></details><details class="command" id="s2s-storage-connections-add"><summary><code>s2s storage connections add</code><span class="command-description">Create entry</span></summary><pre><code>Add a storage connection
+
+Usage: s2s storage connections add [OPTIONS] --provider &lt;PROVIDER&gt; --name &lt;NAME&gt;
+
+Options:
+      --provider &lt;PROVIDER&gt;             Provider id (see `s2s storage providers list`)
+      --name &lt;NAME&gt;                     Display name, unique within the profile
+      --auth-method &lt;AUTH_METHOD&gt;       Auth method id declared by the provider (defaults to its first)
+      --setting &lt;SETTINGS&gt;              Non-secret setting, repeatable: --setting key=value
+      --root-selector &lt;ROOT_SELECTORS&gt;  Provider-native root selector, repeatable: --root-selector key=value
+      --secret-env &lt;SECRET_ENVS&gt;        Secret setting from an environment variable: --secret-env KEY=ENV_VAR
+      --read-only                       Mark the connection read-only
+  -h, --help                            Print help</code></pre></details><details class="command" id="s2s-storage-entries"><summary><code>s2s storage entries</code><span class="command-description">Command help</span></summary><pre><code>Browse and mutate entries on a storage connection
+
+Usage: s2s storage entries &lt;COMMAND&gt;
+
+Commands:
+  list    List children of a directory (item id or path; root when omitted)
+  stat    Stat one entry by item id or path
+  mkdir   Create a directory at LOCATOR (e.g. /docs/2026)
+  delete  Delete an entry (item id or path). Recursive delete is not supported: directories must be empty
+  rename  Rename/move an entry to TO locator
+  copy    Server-side copy of a single object to TO locator
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-entries-list"><summary><code>s2s storage entries list</code><span class="command-description">List entries</span></summary><pre><code>List children of a directory (item id or path; root when omitted)
+
+Usage: s2s storage entries list [OPTIONS] &lt;CONNECTION&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+
+Options:
+      --path &lt;PATH&gt;      Directory item id or display path (default: connection root)
+      --cursor &lt;CURSOR&gt;  Continuation cursor from a previous page
+      --limit &lt;LIMIT&gt;    Maximum entries to print (fetches multiple pages if needed)
+      --page             Return one page with its opaque continuation cursor
+  -h, --help             Print help</code></pre></details><details class="command" id="s2s-storage-entries-stat"><summary><code>s2s storage entries stat</code><span class="command-description">Command help</span></summary><pre><code>Stat one entry by item id or path
+
+Usage: s2s storage entries stat &lt;CONNECTION&gt; &lt;ITEM&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;ITEM&gt;        
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-entries-mkdir"><summary><code>s2s storage entries mkdir</code><span class="command-description">Command help</span></summary><pre><code>Create a directory at LOCATOR (e.g. /docs/2026)
+
+Usage: s2s storage entries mkdir &lt;CONNECTION&gt; &lt;LOCATOR&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;LOCATOR&gt;     
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-entries-delete"><summary><code>s2s storage entries delete</code><span class="command-description">Delete entry</span></summary><pre><code>Delete an entry (item id or path). Recursive delete is not supported: directories must be empty
+
+Usage: s2s storage entries delete [OPTIONS] &lt;CONNECTION&gt; &lt;ITEM&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;ITEM&gt;        
+
+Options:
+      --yes   Skip the interactive confirmation (required when not a TTY)
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-entries-rename"><summary><code>s2s storage entries rename</code><span class="command-description">Command help</span></summary><pre><code>Rename/move an entry to TO locator
+
+Usage: s2s storage entries rename [OPTIONS] &lt;CONNECTION&gt; &lt;FROM&gt; &lt;TO&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;FROM&gt;        
+  &lt;TO&gt;          
+
+Options:
+      --overwrite  Replace an existing target instead of failing with conflict
+      --yes        Skip the interactive confirmation (required when not a TTY)
+  -h, --help       Print help</code></pre></details><details class="command" id="s2s-storage-entries-copy"><summary><code>s2s storage entries copy</code><span class="command-description">Command help</span></summary><pre><code>Server-side copy of a single object to TO locator
+
+Usage: s2s storage entries copy &lt;CONNECTION&gt; &lt;FROM&gt; &lt;TO&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;FROM&gt;        
+  &lt;TO&gt;          
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-objects"><summary><code>s2s storage objects</code><span class="command-description">Command help</span></summary><pre><code>Download and upload objects on a storage connection
+
+Usage: s2s storage objects &lt;COMMAND&gt;
+
+Commands:
+  download  Download an object to a local file with bounded streaming
+  upload    Upload a local file with bounded streaming and explicit commit
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-storage-objects-download"><summary><code>s2s storage objects download</code><span class="command-description">Command help</span></summary><pre><code>Download an object to a local file with bounded streaming
+
+Usage: s2s storage objects download --out &lt;OUT&gt; &lt;CONNECTION&gt; &lt;RESOURCE&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;  
+  &lt;RESOURCE&gt;    Object item id or path
+
+Options:
+      --out &lt;OUT&gt;  Destination file path (must not already exist)
+  -h, --help       Print help</code></pre></details><details class="command" id="s2s-storage-objects-upload"><summary><code>s2s storage objects upload</code><span class="command-description">Command help</span></summary><pre><code>Upload a local file with bounded streaming and explicit commit
+
+Usage: s2s storage objects upload [OPTIONS] --file &lt;FILE&gt; &lt;CONNECTION&gt; &lt;RESOURCE&gt;
+
+Arguments:
+  &lt;CONNECTION&gt;
+          
+
+  &lt;RESOURCE&gt;
+          Target object locator (e.g. /backups/db.dump)
+
+Options:
+      --file &lt;FILE&gt;
+          Source file path
+
+      --overwrite &lt;OVERWRITE&gt;
+          What to do when the target exists
+
+          Possible values:
+          - fail:      Fail with a conflict error when the target exists
+          - replace:   Atomically replace the existing object
+          - keep-both: Keep the existing object and store under a derived sibling name
+          
+          [default: fail]
+
+      --yes
+          Skip the interactive confirmation (required when not a TTY)
+
+  -h, --help
+          Print help (see a summary with &#x27;-h&#x27;)</code></pre></details></section>
 <section class="reference-group" id="sync"><h2>S3 sync</h2><p>Configure S3-compatible storage, inspect settings, test bucket access, discover/import profiles, and exchange a profile with its sync space.</p><details class="command" id="s2s-sync"><summary><code>s2s sync</code><span class="command-description">Command help</span></summary><pre><code>Configure and check S3-compatible application sync storage
 
 Usage: s2s sync [OPTIONS] &lt;COMMAND&gt;
@@ -1130,8 +2545,8 @@ Commands:
   help       Print this message or the help of the given subcommand(s)
 
 Options:
-      --profile &lt;PROFILE&gt;
-      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;
+      --profile &lt;PROFILE&gt;                        
+      --vault-password-env &lt;VAULT_PASSWORD_ENV&gt;  
   -h, --help                                     Print help</code></pre></details><details class="command" id="s2s-sync-discover"><summary><code>s2s sync discover</code><span class="command-description">Command help</span></summary><pre><code>Discover encrypted profiles before this device has a local profile
 
 Usage: s2s sync discover
@@ -1142,7 +2557,7 @@ Options:
 Usage: s2s sync import &lt;ID&gt;
 
 Arguments:
-  &lt;ID&gt;
+  &lt;ID&gt;  
 
 Options:
   -h, --help  Print help</code></pre></details><details class="command" id="s2s-sync-configure"><summary><code>s2s sync configure</code><span class="command-description">Command help</span></summary><pre><code>Save an S3-compatible endpoint and credentials for this profile
@@ -1151,15 +2566,15 @@ Usage: s2s sync configure [OPTIONS]
 
 Options:
       --endpoint &lt;ENDPOINT&gt;
-
+          
       --region &lt;REGION&gt;
-
+          
       --bucket &lt;BUCKET&gt;
-
+          
       --prefix &lt;PREFIX&gt;
-
+          
       --allow-insecure-http
-
+          
       --access-key-env &lt;ACCESS_KEY_ENV&gt;
           Environment variable containing the S3 access key
       --secret-key-env &lt;SECRET_KEY_ENV&gt;
@@ -1174,7 +2589,7 @@ Options:
 Usage: s2s sync show
 
 Options:
-  -h, --help  Print help</code></pre></details><details class="command" id="s2s-sync-test"><summary><code>s2s sync test</code><span class="command-description">Command help</span></summary><pre><code>Verify that the configured bucket can be listed
+  -h, --help  Print help</code></pre></details><details class="command" id="s2s-sync-test"><summary><code>s2s sync test</code><span class="command-description">Test connection</span></summary><pre><code>Verify that the configured bucket can be listed
 
 Usage: s2s sync test
 
@@ -1186,7 +2601,7 @@ Usage: s2s sync now
 Options:
   -h, --help  Print help</code></pre></details></section>
 <a class="doc-next" href="health.html"><span><small>Continue exploring</small>Build a Health dashboard</span><span aria-hidden="true">↗</span></a></main><details class="toc"><summary>On this page</summary>
-<nav aria-label="s2s CLI table of contents"><p>Getting started</p><a href="#install">Install</a><a href="#start">Profiles &amp; credentials</a><a href="#workflows">Common workflows</a><a href="#help">Using help</a><a href="#reference">Search commands</a><p>Command groups</p><a href="#completion">Shell completion</a><a href="#experimental">Experimental features</a><a href="#profile">Profiles</a><a href="#ssh">SSH</a><a href="#vnc">VNC</a><a href="#docker">Docker</a><a href="#kubernetes">Kubernetes</a><a href="#script">Scripts</a><a href="#skill">Agent skill</a><a href="#snippet">Snippets</a><a href="#memory">Memory</a><a href="#secret">Secrets</a><a href="#rdp">RDP</a><a href="#database">Databases</a><a href="#sync">S3 sync</a></nav></details></div>
+<nav aria-label="s2s CLI table of contents"><p>Getting started</p><a href="#install">Install</a><a href="#start">Profiles &amp; credentials</a><a href="#workflows">Common workflows</a><a href="#help">Using help</a><a href="#reference">Search commands</a><p>Command groups</p><a href="#ai">AI &amp; workflows</a><a href="#backup">Backups</a><a href="#license">Licenses</a><a href="#completion">Shell completion</a><a href="#experimental">Experimental features</a><a href="#profile">Profiles</a><a href="#ssh">SSH</a><a href="#vnc">VNC</a><a href="#docker">Docker</a><a href="#kubernetes">Kubernetes</a><a href="#script">Scripts</a><a href="#skill">Agent skill</a><a href="#snippet">Snippets</a><a href="#memory">Memory</a><a href="#job">Scheduled jobs</a><a href="#secret">Secrets</a><a href="#rdp">RDP</a><a href="#database">Databases</a><a href="#database-plugin">Database plugins</a><a href="#speech">Speech models</a><a href="#storage">Storage</a><a href="#sync">S3 sync</a></nav></details></div>
 </div>
 <footer class="site-footer">
   <div class="shell">
@@ -1240,7 +2655,7 @@ document.getElementById('command-search').addEventListener('input', event => {
  let count = 0;
  entries.forEach(entry => { const match = !query || entry.textContent.toLowerCase().includes(query); entry.hidden = !match; entry.open = !!query && match; if (match) count++; });
  groups.forEach(group => { group.hidden = !Array.from(group.querySelectorAll('.command')).some(entry => !entry.hidden); });
- document.getElementById('search-status').textContent = query ? `${count} matching command entries.` : '124 command entries. Expand any entry to see its help.';
+ document.getElementById('search-status').textContent = query ? `${count} matching command entries.` : '278 command entries. Expand any entry to see its help.';
 });
 </script><script>
 const contents = document.querySelector('.toc');
