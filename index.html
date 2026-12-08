@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Swavan Studio - Free Remote Access Client for macOS, Windows &amp; Linux</title>
-  <meta name="description" content="Swavan Studio is a free, modern remote access client with SSH, VNC and RDP, a secure vault, tunneling, SFTP file browser, command snippets, and a desktop CLI. Available for macOS, Windows, and Linux.">
-  <meta name="keywords" content="SSH client, SSH GUI, SSH terminal, SSH studio, SSH connection manager, SSH tunnel, SFTP client, remote terminal, secure shell, SSH key manager, port forwarding, free SSH client, macOS SSH, Windows SSH, Linux SSH, SSH app, GUI SSH client, SSH desktop app, SSH CLI, SSH agent authentication, biometric unlock, SSH key management, directory transfer, VNC client, RDP client, remote desktop, command snippets, split terminal, broadcast commands, connection tags">
+  <title>Swavan™ Studio — SSH, VNC/RDP, Postgres, Docker, K8s &amp; Knowledge Base</title>
+  <meta name="description" content="Free native SSH client, VNC &amp; RDP remote desktop, Postgres &amp; SQL client, Docker &amp; Kubernetes manager, and local-first notes knowledge base for macOS, Windows &amp; Linux.">
+  <meta name="keywords" content="SSH client, SSH GUI, SSH terminal, SSH connection manager, SSH tunnel, SFTP client, remote desktop client, VNC client, VNC viewer, RDP client, Postgres client, PostgreSQL client, SQL client, database GUI, ER diagram tool, Docker client, Docker GUI, container manager, Kubernetes client, Kubernetes GUI, k8s manager, note app, notes app, Memory app, knowledge base, knowledge graph, runbook notes, markdown notes, local-first notes, encrypted vault, free SSH client, macOS, Windows, Linux, s2s CLI">
   <meta name="author" content="Swavan">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://studio.swavan.io/">
@@ -14,15 +14,15 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://studio.swavan.io/">
-  <meta property="og:title" content="Swavan Studio - Free SSH, VNC &amp; RDP Client">
-  <meta property="og:description" content="Modern SSH client with GUI terminal, remote desktop, secure vault, SSH tunneling, SFTP file browser, command snippets, and a desktop CLI. Free for macOS, Windows, and Linux.">
+  <meta property="og:title" content="Swavan™ Studio — SSH, Remote Desktop, Postgres, Docker, Kubernetes &amp; Knowledge Base">
+  <meta property="og:description" content="Free native SSH client, VNC/RDP remote desktop, Postgres &amp; SQL client, Docker &amp; Kubernetes client, and Memory notes knowledge base for macOS, Windows &amp; Linux.">
   <meta property="og:image" content="https://studio.swavan.io/public/icon.svg">
   <meta property="og:site_name" content="Swavan Studio">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Swavan Studio - Free SSH, VNC &amp; RDP Client">
-  <meta name="twitter:description" content="Modern SSH client with GUI terminal, remote desktop, secure vault, SSH tunneling, SFTP file browser, command snippets, and a desktop CLI. Free for macOS, Windows, and Linux.">
+  <meta name="twitter:title" content="Swavan™ Studio — SSH, Remote Desktop, Postgres, Docker, Kubernetes &amp; Knowledge Base">
+  <meta name="twitter:description" content="Free native SSH client, VNC/RDP remote desktop, Postgres &amp; SQL client, Docker &amp; Kubernetes client, and Memory notes knowledge base for macOS, Windows &amp; Linux.">
   <meta name="twitter:image" content="https://studio.swavan.io/public/icon.svg">
 
   <!-- Structured Data -->
@@ -32,40 +32,74 @@
     "@type": "SoftwareApplication",
     "name": "Swavan Studio",
     "applicationCategory": "DeveloperApplication",
+    "applicationSubCategory": "SSH Client, Remote Desktop Client, Postgres Client, Docker Client, Kubernetes Client, Knowledge Base",
     "operatingSystem": "macOS, Windows, Linux",
-    "description": "Free, modern SSH client with GUI terminal emulator, remote desktop, encrypted vault, SSH tunneling, SFTP file browser, command snippets, remote file editor, and a desktop CLI.",
+    "description": "Free, local-first desktop workspace combining an SSH client, VNC and RDP remote desktop viewer, Postgres and SQL database client, Docker and Kubernetes client, server health monitor, encrypted vault, and Memory notes knowledge base.",
     "url": "https://studio.swavan.io/",
     "downloadUrl": "https://github.com/swavan/studio/releases/latest",
     "softwareVersion": "0.2.13",
+    "keywords": "SSH client, remote desktop, VNC client, RDP client, Postgres client, PostgreSQL client, Docker client, Kubernetes client, note app, knowledge base, knowledge graph",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     },
     "featureList": [
-      "SSH connection management",
-      "GUI terminal emulator",
+      "SSH connection management and GUI terminal emulator",
       "SSH tunneling (local, remote, dynamic SOCKS)",
-      "SFTP file browser and editor",
-      "Encrypted credential vault",
-      "Multi-session terminal tabs",
-      "Split terminal panes",
-      "Broadcast commands to multiple sessions",
-      "VNC remote desktop viewer",
-      "Command snippets library",
-      "Connection tagging and filtering",
-      "SSH host key verification (TOFU)",
-      "50+ file type support",
-      "SSH agent authentication",
-      "Biometric vault unlock",
-      "Recursive directory transfers",
-      "RDP remote desktop",
-      "Database connection manager",
-      "Server health monitoring",
-      "Terminal session recording",
+      "SFTP file browser and remote editor",
+      "VNC and RDP remote desktop client",
+      "Postgres and SQL database client with ER diagrams",
+      "Docker container client and management",
+      "Kubernetes client for pods, contexts, and telemetry",
+      "Memory note app and linked knowledge base with sticky canvas and graph",
+      "Encrypted credential vault (ChaCha20-Poly1305 and Argon2)",
+      "Multi-session terminal tabs, split panes, and broadcast commands",
+      "Command snippets library and script manager",
+      "Server health monitoring for CPU, memory, disk, and network",
       "Desktop CLI (s2s)"
     ],
     "screenshot": "https://studio.swavan.io/img/product/connections-overview.png"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can Swavan Studio replace standalone SSH, VNC, and RDP remote desktop clients?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Swavan Studio includes a multi-pane SSH terminal, local/remote/SOCKS SSH tunneling, SFTP file browser, OpenSSH config import, and native VNC and RDP remote desktop viewers in one encrypted workspace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Swavan Studio work as a Postgres and SQL database client?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can save Postgres and other SQL database connections, write and run SQL queries, browse table rows, inspect table structures and indexes, and explore entity-relationship diagrams."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Swavan Studio as a Docker client and Kubernetes client?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Swavan Studio lets you inspect and manage Docker containers, save Kubernetes contexts from kubeconfig, and collect logs and metrics across Docker containers and Kubernetes pods."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Memory note app and knowledge base work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Memory is a built-in, local-first note app and technical knowledge base. You can organize runbooks and architecture notes in a sticky canvas, linked knowledge graph, searchable list, or reader mode, and export notes to Markdown via the s2s CLI."
+        }
+      }
+    ]
   }
   </script>
 
@@ -132,7 +166,7 @@
         <div class="hero-top">
           <span class="hero-badge">v0.2.13 · Free &amp; Local-First · Desktop + s2s CLI</span>
           <h1 id="intro-heading">Your servers, databases, and ops in one workspace.</h1>
-          <p class="hero-lead">Manage SSH sessions, VNC &amp; RDP desktops, SQL databases, server health, encrypted secrets, and 124+ CLI commands from a fast native desktop app.</p>
+          <p class="hero-lead">A free, local-first SSH client, VNC &amp; RDP remote desktop viewer, Postgres &amp; SQL database client, Docker &amp; Kubernetes manager, and Memory knowledge base—with 124+ CLI commands.</p>
 
           <div class="hero-cta-row">
             <a href="https://github.com/swavan/studio/releases/latest" id="hero-download-btn" class="btn btn-primary">
@@ -286,8 +320,8 @@
       <div class="shell">
         <div class="section-head">
           <span class="section-eyebrow">Core Capabilities</span>
-          <h2 id="cap-heading">Everything in your daily ops toolkit.</h2>
-          <p>Designed to replace scattered terminal tabs, standalone SFTP windows, DB clients, and plain-text credential files.</p>
+          <h2 id="cap-heading">Six everyday tools in one local-first client.</h2>
+          <p>Replace separate SSH terminals, VNC/RDP viewers, Postgres clients, Docker &amp; Kubernetes dashboards, and note apps.</p>
         </div>
 
         <div class="cap-grid">
@@ -295,48 +329,48 @@
             <div class="cap-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             </div>
-            <h3>SSH Terminal &amp; Multi-Pane</h3>
-            <p>Tabs, split panes, broadcast commands across multiple servers, automatic reconnection, session recording, and OpenSSH config import.</p>
-          </article>
-
-          <article class="cap-card">
-            <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </div>
-            <h3>SSH Tunnels &amp; SFTP</h3>
-            <p>Local, remote, and dynamic SOCKS port forwarding alongside a full SFTP file browser, recursive transfers, and remote editor for 50+ file types.</p>
+            <h3>SSH Client &amp; Multi-Pane Terminal</h3>
+            <p>Tabs, split panes, broadcast input, local/remote/SOCKS SSH tunnels, SFTP file browser, remote file editor, and OpenSSH config import.</p>
           </article>
 
           <article class="cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
-            <h3>VNC &amp; RDP Desktops</h3>
-            <p>Launch graphical remote desktop sessions directly from saved host profiles without switching tools or re-entering credentials.</p>
+            <h3>Remote Desktop: VNC &amp; RDP Client</h3>
+            <p>Connect to graphical Linux, macOS, and Windows hosts over VNC and RDP directly from your saved host profiles without switching apps.</p>
           </article>
 
           <article class="cap-card">
             <div class="cap-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
             </div>
-            <h3>Databases &amp; ER Diagrams</h3>
-            <p>Query tables, inspect indexes and structures, view interactive entity-relationship diagrams, and switch into full workspace mode.</p>
+            <h3>Postgres &amp; SQL Database Client</h3>
+            <p>Use Swavan Studio as your PostgreSQL and SQL client: write queries, browse table rows, inspect structures, and explore interactive ER diagrams.</p>
           </article>
 
           <article class="cap-card">
             <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             </div>
-            <h3>Telemetry &amp; Dashboards</h3>
-            <p>Gather CPU, memory, disk, network, and log records from SSH, Docker, Kubernetes, and DB sources—then save live views to dashboards.</p>
+            <h3>Docker &amp; Kubernetes Client</h3>
+            <p>Inspect Docker containers, manage Kubernetes kubeconfig contexts, and monitor CPU, memory, disk, and pod/container telemetry in real time.</p>
           </article>
 
           <article class="cap-card">
             <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </div>
-            <h3>Scripts, Snippets &amp; Containers</h3>
-            <p>Store reusable shell scripts, execute snippets across tagged SSH fleets, and inspect Docker containers and Kubernetes contexts.</p>
+            <h3>Memory Notes &amp; Knowledge Base</h3>
+            <p>A local-first note app and personal knowledge base with a sticky canvas, linked knowledge graph, list view, reader mode, and Markdown export.</p>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Encrypted Vault, Scripts &amp; CLI</h3>
+            <p>ChaCha20-Poly1305 vault with Argon2 and biometric unlock, multi-server command snippets, and the scriptable <code>s2s</code> CLI.</p>
           </article>
         </div>
       </div>
@@ -399,7 +433,49 @@ s2s snippet execute SNIPPET_ID --servers SSH_ID_1,SSH_ID_2</code></pre>
       </div>
     </section>
 
-    <section class="band band-alt" id="download" aria-labelledby="download-heading">
+    <section class="band band-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="shell">
+        <div class="section-head">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 id="faq-heading">One workspace for infrastructure and knowledge.</h2>
+          <p>Answers to common questions about what Swavan™ Studio covers out of the box.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Can it replace standalone SSH, VNC, and RDP clients?</summary>
+            <p>Yes. Swavan™ Studio combines a multi-pane SSH terminal, SFTP file browser, local/remote/SOCKS SSH tunnels, and built-in VNC and RDP remote desktop viewers in one encrypted profile vault.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it work as a Postgres and SQL database client?</summary>
+            <p>Yes. Save PostgreSQL and SQL database connections, run SQL queries, browse table data, inspect table schemas and indexes, and view ER diagrams directly inside the workspace.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I use it as a Docker and Kubernetes client?</summary>
+            <p>Yes. Connect to local or remote Docker environments to inspect containers, save Kubernetes contexts from your kubeconfig, and track container and pod logs and metrics in Health dashboards.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the Memory note app and knowledge base work?</summary>
+            <p>Memory lets you write runbooks, project notes, and technical docs locally, then organize them across a visual sticky canvas, linked knowledge graph, searchable list, or reader—with Markdown export via the <code>s2s</code> CLI.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is Swavan Studio free and private?</summary>
+            <p>Yes. Swavan™ Studio is free on macOS, Windows, and Linux. Credentials, SSH keys, secrets, and notes are stored locally and encrypted with ChaCha20-Poly1305 and Argon2—never uploaded to Swavan servers.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I automate workflows from the command line?</summary>
+            <p>Yes. Installing Studio also installs the <code>s2s</code> CLI with 124+ commands covering profiles, SSH, VNC, RDP, databases, Docker, Kubernetes, scripts, snippets, Memory notes, secrets, and optional S3 sync.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="download" aria-labelledby="download-heading">
       <div class="shell">
         <div class="section-head">
           <span class="section-eyebrow">Get Started</span>
