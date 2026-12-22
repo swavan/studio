@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Free VNC &amp; RDP Client for Mac, Windows &amp; Linux | Swavan Studio</title>
+  <meta name="description" content="Open VNC and RDP remote desktops from one free app for macOS, Windows, and Linux. Save each machine, tunnel VNC over SSH, and keep passwords encrypted.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://studio.swavan.io/remote-desktop-client.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studio.swavan.io/remote-desktop-client.html">
+  <meta property="og:title" content="Free VNC &amp; RDP Client for Mac, Windows &amp; Linux">
+  <meta property="og:description" content="Open VNC and RDP remote desktops from one free app for macOS, Windows, and Linux. Save each machine, tunnel VNC over SSH, and keep passwords encrypted.">
+  <meta property="og:image" content="https://studio.swavan.io/img/product/connections-rdp-connecting.png">
+  <meta property="og:site_name" content="Swavan Studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Swavan Studio",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Remote Desktop Client",
+        "operatingSystem": "macOS, Windows, Linux",
+        "description": "Open VNC and RDP remote desktops from one free app for macOS, Windows, and Linux. Save each machine, tunnel VNC over SSH, and keep passwords encrypted.",
+        "url": "https://studio.swavan.io/remote-desktop-client.html",
+        "downloadUrl": "https://github.com/swavan/studio/releases/latest",
+        "screenshot": "https://studio.swavan.io/img/product/connections-rdp-connecting.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Swavan Studio",
+            "item": "https://studio.swavan.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remote desktop client",
+            "item": "https://studio.swavan.io/remote-desktop-client.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('swavan-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="tool-pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Swavan Studio home">
+        <img src="public/icon.svg" alt="" width="28" height="28">
+        <span>Swavan&trade; Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <span class="theme-text">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">Download</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-heading">
+      <div class="shell">
+        <div class="hero-top">
+          <h1 id="page-heading">A free VNC and RDP client for Mac, Windows, and Linux.</h1>
+          <p class="hero-lead">Swavan Studio opens remote desktops in the same window as your SSH sessions, so you can reach a machine’s screen and its terminal from one list.</p>
+          <div class="hero-cta-row">
+            <a href="#download" class="btn btn-primary">Download free</a>
+            <a href="#start" class="btn btn-secondary">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="features" aria-labelledby="features-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="features-heading">VNC and RDP in one place</h2>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>Connect to Windows over RDP</h3>
+            <p>Open a Windows desktop from any supported system. Studio signs in with Network Level Authentication (NLA).</p>
+          </article>
+          <article class="cap-card">
+            <h3>Connect to other desktops over VNC</h3>
+            <p>Reach any machine that runs a VNC server, including Linux and macOS hosts.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Tunnel VNC through SSH</h3>
+            <p>Send a VNC session through a saved SSH connection, so the VNC port doesn’t have to be open to the network.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Watch without touching</h3>
+            <p>Turn on view-only mode for VNC when you want to see a screen but not control it.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Tune slow connections</h3>
+            <p>Lower the VNC color depth or image quality to use less bandwidth.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Keep passwords encrypted</h3>
+            <p>Saved remote desktop passwords stay in an encrypted vault on your computer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="start" aria-labelledby="start-heading">
+      <div class="shell tool-connect">
+        <div>
+          <div class="section-head">
+            <h2 id="start-heading">Open a remote desktop</h2>
+          </div>
+          <ol class="tool-steps">
+            <li><strong>Save the machine.</strong> Add a VNC or RDP connection with its host and sign-in details.</li>
+            <li><strong>Pick a route.</strong> VNC can connect directly or through one of your saved SSH servers.</li>
+            <li><strong>Test it.</strong> Check that the machine answers before you rely on it.</li>
+            <li><strong>Open it.</strong> The desktop opens in its own tab, or in full screen.</li>
+          </ol>
+          <p class="tool-note">The app installs with the <a href="docs.html">s2s CLI</a>. Use <code>s2s vnc connect</code> or <code>s2s rdp connect</code> to open a saved desktop from a script.</p>
+        </div>
+        <a class="hero-image-btn" href="img/product/connections-rdp-connecting.png" aria-label="Open the full-size screenshot of an RDP connection">
+          <img src="img/product/connections-rdp-connecting.webp" alt="An RDP session connecting in a Swavan Studio tab" width="1600" height="1361" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="download" aria-labelledby="download-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="download-heading">Download Swavan Studio</h2>
+          <p>Free for macOS, Windows, and Linux.</p>
+        </div>
+        <div class="download-grid">
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>macOS</h3><span class="platform-ext">.dmg</span></div>
+            <p>One download for both Apple Silicon and Intel Macs.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".dmg">Download for macOS</a>
+          </article>
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>Windows</h3><span class="platform-ext">.msi</span></div>
+            <p>Installer for 64-bit Windows. An .exe installer is on the releases page.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".msi">Download for Windows</a>
+          </article>
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>Linux</h3><span class="platform-ext">.AppImage</span></div>
+            <p>Runs on x86_64 distributions. Packages in .deb and .rpm format are on the releases page.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".appimage">Download for Linux</a>
+          </article>
+        </div>
+        <p class="tool-note">You can also <a href="index.html#overview">install from a terminal</a> or see <a href="https://github.com/swavan/studio/releases/latest">all files on GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="faq-heading">Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is it free?</summary>
+            <p>Yes. Swavan Studio is free to download and use. AI workflows and experimental features need a license, which is also <a href="index.html#license">free to request</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I open a Windows desktop from a Mac?</summary>
+            <p>Yes. Install Studio on the Mac and connect over RDP. Remote Desktop has to be turned on in Windows first.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is VNC safe to use over the internet?</summary>
+            <p>VNC on its own often isn’t encrypted. Choose the SSH tunnel option so the session travels inside an SSH connection.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the remote machine need Swavan Studio?</summary>
+            <p>No. It only needs a VNC server or Windows Remote Desktop.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" aria-labelledby="related-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="related-heading">Also in the same app</h2>
+          <p>Swavan Studio is one workspace, so these come with the same download.</p>
+        </div>
+        <ul class="related-list">
+          <li><a href="ssh-gui-client.html">SSH client</a><span>Saved servers, a tabbed terminal, SFTP, and tunnels.</span></li>
+          <li><a href="postgresql-gui-client.html">PostgreSQL client</a><span>SQL editor, table browser, and ER diagrams.</span></li>
+          <li><a href="docker-kubernetes-gui.html">Docker and Kubernetes</a><span>Containers, images, volumes, and clusters.</span></li>
+          <li><a href="notes-knowledge-base.html">Notes</a><span>Linked runbooks on a canvas, graph, or list.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="public/icon.svg" alt="" width="28" height="28">
+            <span>Swavan&trade; Studio</span>
+          </a>
+          <p>Cross-platform SSH connection manager, remote desktop client, database workspace, and operations toolkit.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="index.html#overview">Overview</a></li>
+            <li><a href="index.html#product-tour">Product Tour</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="ssh-gui-client.html">SSH GUI Client</a></li>
+            <li><a href="remote-desktop-client.html">Remote Desktop</a></li>
+            <li><a href="postgresql-gui-client.html">PostgreSQL Client</a></li>
+            <li><a href="docker-kubernetes-gui.html">Docker &amp; Kubernetes</a></li>
+            <li><a href="notes-knowledge-base.html">Notes</a></li>
+            <li><a href="#download">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="docs.html">s2s CLI Reference</a></li>
+            <li><a href="health.html">Health &amp; Dashboards</a></li>
+            <li><a href="https://github.com/swavan/studio/releases/latest">GitHub Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; Support</h2>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="thanks.html">Open Source Thanks</a></li>
+            <li><a href="mailto:studio@swavan.io">studio@swavan.io</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Swavan&trade; Studio. All rights reserved.</span>
+        <span>Free for macOS, Windows, and Linux</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

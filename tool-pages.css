@@ -1,0 +1,126 @@
+/* Pages for each tool in Studio. Shared components come from home.css. */
+.tool-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.tool-connect .section-head {
+  margin-bottom: 24px;
+}
+
+.tool-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text-muted);
+}
+
+.tool-steps li + li {
+  margin-top: 14px;
+}
+
+.tool-steps li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tool-steps strong {
+  color: var(--text);
+}
+
+.tool-note {
+  margin: 24px 0 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.tool-note a,
+.faq-item p a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tool-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.tool-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+.tool-table th,
+.tool-table td {
+  padding: 14px 20px;
+  vertical-align: top;
+}
+
+.tool-table tr + tr > *,
+.tool-table tbody tr:first-child > * {
+  border-top: 1px solid var(--line);
+}
+
+.tool-table thead {
+  background: var(--bg-subtle);
+}
+
+.tool-table td {
+  color: var(--text-muted);
+}
+
+.tool-table code,
+#compare .section-head code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+@media (max-width: 820px) {
+  .tool-connect {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.related-list li {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.related-list a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.related-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .related-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tool-note code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}

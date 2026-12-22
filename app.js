@@ -76,4 +76,18 @@
       }
     });
   });
+
+  // Point download buttons at the matching files in the latest release.
+  const assetLinks = document.querySelectorAll('[data-asset]');
+  if (assetLinks.length) {
+    fetch('https://api.github.com/repos/swavan/studio/releases/latest')
+      .then((response) => response.json())
+      .then(({ assets = [] }) => {
+        assetLinks.forEach((link) => {
+          const asset = assets.find(({ name }) => name.toLowerCase().endsWith(link.dataset.asset));
+          if (asset) link.href = asset.browser_download_url;
+        });
+      })
+      .catch(() => {});
+  }
 })();
