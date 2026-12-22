@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Free PostgreSQL GUI Client for Mac, Windows &amp; Linux | Swavan Studio</title>
+  <meta name="description" content="A free PostgreSQL GUI client for macOS, Windows, and Linux. Write SQL, browse tables, check column structure, and see your schema as an ER diagram.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://studio.swavan.io/postgresql-gui-client.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studio.swavan.io/postgresql-gui-client.html">
+  <meta property="og:title" content="Free PostgreSQL GUI Client for Mac, Windows &amp; Linux">
+  <meta property="og:description" content="A free PostgreSQL GUI client for macOS, Windows, and Linux. Write SQL, browse tables, check column structure, and see your schema as an ER diagram.">
+  <meta property="og:image" content="https://studio.swavan.io/img/product/db-db-query.png">
+  <meta property="og:site_name" content="Swavan Studio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Swavan Studio",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Database Client",
+        "operatingSystem": "macOS, Windows, Linux",
+        "description": "A free PostgreSQL GUI client for macOS, Windows, and Linux. Write SQL, browse tables, check column structure, and see your schema as an ER diagram.",
+        "url": "https://studio.swavan.io/postgresql-gui-client.html",
+        "downloadUrl": "https://github.com/swavan/studio/releases/latest",
+        "screenshot": "https://studio.swavan.io/img/product/db-db-query.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Swavan Studio",
+            "item": "https://studio.swavan.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "PostgreSQL GUI client",
+            "item": "https://studio.swavan.io/postgresql-gui-client.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('swavan-theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+      } catch (_) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="tool-pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Swavan Studio home">
+        <img src="public/icon.svg" alt="" width="28" height="28">
+        <span>Swavan&trade; Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <span class="theme-text">Light</span>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#download">Download</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Overview</a>
+        <a href="index.html#product-tour">Product Tour</a>
+        <a href="health.html">Health Guide</a>
+        <a href="docs.html">CLI Docs</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-heading">
+      <div class="shell">
+        <div class="hero-top">
+          <h1 id="page-heading">A free PostgreSQL GUI client for Mac, Windows, and Linux.</h1>
+          <p class="hero-lead">Write SQL, browse tables, and see how they relate, in the same app you use to reach the server.</p>
+          <div class="hero-cta-row">
+            <a href="#download" class="btn btn-primary">Download free</a>
+            <a href="#start" class="btn btn-secondary">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <a class="hero-image-btn" href="img/product/db-db-query.png" aria-label="Open the full-size screenshot of the SQL editor">
+          <img src="img/product/db-db-query.webp" alt="SQL editor in Swavan Studio with a customers query, its results, and the schema tree" width="1600" height="1078" fetchpriority="high">
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="features" aria-labelledby="features-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="features-heading">Query, browse, and understand a database</h2>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <h3>Write and run SQL</h3>
+            <p>Keep several queries open in tabs and read the results below the editor, with the row count and run time.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Browse the schema</h3>
+            <p>Expand tables, views, sequences, and indexes in the sidebar, or search for an object by name.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Look through table data</h3>
+            <p>Open a table to see its rows and search them without writing a query.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Check table structure</h3>
+            <p>See each column’s type, default, primary key, and whether it can be null.</p>
+          </article>
+          <article class="cap-card">
+            <h3>See an ER diagram</h3>
+            <p>View your tables and foreign keys as a diagram.</p>
+          </article>
+          <article class="cap-card">
+            <h3>Reach private databases</h3>
+            <p>Forward the database port over SSH with Studio’s built-in tunnels.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="start" aria-labelledby="start-heading">
+      <div class="shell tool-connect">
+        <div>
+          <div class="section-head">
+            <h2 id="start-heading">From connection to diagram</h2>
+          </div>
+          <ol class="tool-steps">
+            <li><strong>Save the database.</strong> Enter the host, database, and sign-in details. The password goes in your encrypted vault.</li>
+            <li><strong>Open it.</strong> The schema loads in the sidebar.</li>
+            <li><strong>Run a query.</strong> Type SQL in a query tab and press Run.</li>
+            <li><strong>Open the ER diagram.</strong> Switch to the diagram view to see how the tables connect.</li>
+          </ol>
+          <p class="tool-note">The app installs with the <a href="docs.html">s2s CLI</a>. Run a single statement on a saved connection with <code>s2s database connect ID --command "SELECT 1"</code>.</p>
+        </div>
+        <a class="hero-image-btn" href="img/product/db-database-er.png" aria-label="Open the full-size screenshot of the ER diagram">
+          <img src="img/product/db-database-er.webp" alt="ER diagram of six related tables, including customers, orders, and products" width="1600" height="1078" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="download" aria-labelledby="download-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="download-heading">Download Swavan Studio</h2>
+          <p>Free for macOS, Windows, and Linux.</p>
+        </div>
+        <div class="download-grid">
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>macOS</h3><span class="platform-ext">.dmg</span></div>
+            <p>One download for both Apple Silicon and Intel Macs.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".dmg">Download for macOS</a>
+          </article>
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>Windows</h3><span class="platform-ext">.msi</span></div>
+            <p>Installer for 64-bit Windows. An .exe installer is on the releases page.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".msi">Download for Windows</a>
+          </article>
+          <article class="platform-card">
+            <div class="platform-card-head"><h3>Linux</h3><span class="platform-ext">.AppImage</span></div>
+            <p>Runs on x86_64 distributions. Packages in .deb and .rpm format are on the releases page.</p>
+            <a class="btn btn-primary" href="https://github.com/swavan/studio/releases/latest" data-asset=".appimage">Download for Linux</a>
+          </article>
+        </div>
+        <p class="tool-note">You can also <a href="index.html#overview">install from a terminal</a> or see <a href="https://github.com/swavan/studio/releases/latest">all files on GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="faq-heading">Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is it free?</summary>
+            <p>Yes. Swavan Studio is free to download and use. AI workflows and experimental features need a license, which is also <a href="index.html#license">free to request</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work with databases other than PostgreSQL?</summary>
+            <p>Studio supports more databases through plugins that you install separately. The available ones are listed in the app, or with <code>s2s database-plugin list</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I connect to a database behind a firewall?</summary>
+            <p>Create an SSH tunnel to a server that can reach the database, then connect to the local port.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where is my database password stored?</summary>
+            <p>In an encrypted vault on your computer. It is not sent to Swavan servers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" aria-labelledby="related-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="related-heading">Also in the same app</h2>
+          <p>Swavan Studio is one workspace, so these come with the same download.</p>
+        </div>
+        <ul class="related-list">
+          <li><a href="ssh-gui-client.html">SSH client</a><span>Saved servers, a tabbed terminal, SFTP, and tunnels.</span></li>
+          <li><a href="remote-desktop-client.html">Remote desktop</a><span>VNC and RDP sessions next to your other connections.</span></li>
+          <li><a href="docker-kubernetes-gui.html">Docker and Kubernetes</a><span>Containers, images, volumes, and clusters.</span></li>
+          <li><a href="notes-knowledge-base.html">Notes</a><span>Linked runbooks on a canvas, graph, or list.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="public/icon.svg" alt="" width="28" height="28">
+            <span>Swavan&trade; Studio</span>
+          </a>
+          <p>Cross-platform SSH connection manager, remote desktop client, database workspace, and operations toolkit.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="index.html#overview">Overview</a></li>
+            <li><a href="index.html#product-tour">Product Tour</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="ssh-gui-client.html">SSH GUI Client</a></li>
+            <li><a href="remote-desktop-client.html">Remote Desktop</a></li>
+            <li><a href="postgresql-gui-client.html">PostgreSQL Client</a></li>
+            <li><a href="docker-kubernetes-gui.html">Docker &amp; Kubernetes</a></li>
+            <li><a href="notes-knowledge-base.html">Notes</a></li>
+            <li><a href="#download">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="docs.html">s2s CLI Reference</a></li>
+            <li><a href="health.html">Health &amp; Dashboards</a></li>
+            <li><a href="https://github.com/swavan/studio/releases/latest">GitHub Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; Support</h2>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="thanks.html">Open Source Thanks</a></li>
+            <li><a href="mailto:studio@swavan.io">studio@swavan.io</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Swavan&trade; Studio. All rights reserved.</span>
+        <span>Free for macOS, Windows, and Linux</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
